@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticks + Stones · Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--off:#F5F4F0;--beige:#E7E2D6;--taupe:#C2B6A2;--brass:#9C8763;--ink:#1F1C1A;--soft:#5E5750;--char:#2B2724}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:var(--off);color:var(--ink);overflow:hidden}
+body{font:300 16px/1.5 'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.idle{cursor:none}
+#show{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;opacity:0;transition:opacity 1.4s ease;pointer-events:none;background:var(--off)}
+.slide.on{opacity:1;pointer-events:auto;z-index:2}
+.slide.left{flex-direction:row}.slide.right{flex-direction:row-reverse}
+
+/* photo */
+.ph{position:relative;height:100%;flex:none;overflow:hidden;background:var(--beige)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 60%}
+.slide.on .ph img{animation:drift 9s ease-out forwards}
+.slide.right .ph img{transform-origin:40% 50%}
+@keyframes drift{from{transform:scale(1.0)}to{transform:scale(1.07)}}
+
+/* placard */
+.pl{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vh,64px) clamp(28px,5vw,88px)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.num{font:400 clamp(13px,1.5vh,17px)/1 'Jost';letter-spacing:.08em;color:var(--soft)}
+.card{max-width:640px}
+.chap{font:italic 400 clamp(16px,2.2vh,24px)/1 'Cormorant Garamond',serif;color:var(--brass);margin-bottom:clamp(10px,2vh,22px)}
+.name{font:400 clamp(34px,6vh,72px)/1.04 'Cormorant Garamond',serif;letter-spacing:-.005em;text-wrap:balance}
+.meta{margin-top:clamp(14px,2.6vh,28px);font-size:clamp(15px,2vh,21px);color:var(--soft);line-height:1.55}
+.dims{margin-top:6px;font-size:clamp(14px,1.8vh,19px);color:var(--soft);letter-spacing:.02em}
+.rule{width:56px;height:1px;background:var(--taupe);margin:clamp(18px,3vh,32px) 0}
+.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.status{font:500 clamp(12px,1.5vh,15px)/1 'Jost';letter-spacing:.14em;text-transform:uppercase;padding:9px 14px 8px;border:1px solid var(--brass);color:var(--brass)}
+.status.available{background:var(--char);border-color:var(--char);color:var(--off)}
+.price{font:400 clamp(18px,2.4vh,26px)/1 'Cormorant Garamond',serif;color:var(--ink);display:none}
+body.prices .price{display:inline}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;font-size:clamp(12px,1.5vh,15px);color:var(--soft);letter-spacing:.04em}
+
+/* logo (her current mark, set clean) */
+.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:var(--ink)}
+.logo .w{display:flex;align-items:baseline;font-family:'Cormorant Garamond',serif;font-size:var(--ls,22px);letter-spacing:.06em}
+.logo .s1{font-weight:300}.logo .p{font-weight:300;font-size:.8em;margin:0 .12em}.logo .s2{font-weight:700}
+.logo .c{font:400 calc(var(--ls,22px)*.3)/1 'Jost';letter-spacing:1em;padding-left:1em;margin-top:.55em}
+.light .logo{color:var(--off)}
+
+/* chapter + cover + close */
+.full{align-items:center;justify-content:center;text-align:center;flex-direction:column}
+.full .bg{position:absolute;inset:0}
+.full .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.full .bg::after{content:"";position:absolute;inset:0;background:rgba(31,28,26,.58)}
+.full.on .bg img{animation:drift 7s ease-out forwards}
+.full .in{position:relative;z-index:1;padding:6vh 8vw;max-width:1100px}
+.light{color:var(--off)}
+.rn{font:italic 300 clamp(22px,3.4vh,36px)/1 'Cormorant Garamond',serif;color:var(--taupe)}
+.ct{font:300 clamp(56px,13vh,150px)/1 'Cormorant Garamond',serif;letter-spacing:.02em;margin:2vh 0 3vh}
+.cs{font-size:clamp(16px,2.3vh,24px);line-height:1.6;color:#E9E3D8;max-width:720px;margin:0 auto}
+.cover{background:var(--off)}
+.cover .logo{--ls:clamp(48px,10vh,120px)}
+.cover .tag{margin-top:5vh;font:italic 300 clamp(20px,3.2vh,34px)/1.4 'Cormorant Garamond',serif;color:var(--soft)}
+.cover .rule{margin:4vh auto}
+.cover .sub{font-size:clamp(13px,1.8vh,18px);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.close{background:var(--beige)}
+.close .in{display:grid;grid-template-columns:auto auto;gap:6vw;align-items:center;text-align:left}
+.close .logo{--ls:clamp(40px,7.5vh,88px)}
+.close .lines{margin-top:4vh;font-size:clamp(16px,2.3vh,24px);line-height:1.9;color:var(--soft)}
+.close .handle{font:400 clamp(26px,4vh,44px)/1.2 'Cormorant Garamond',serif;color:var(--ink);margin-top:2vh}
+.qr{background:#fff;padding:clamp(12px,2vh,22px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.qr #qrc{width:clamp(150px,26vh,280px);height:clamp(150px,26vh,280px)}
+.qr #qrc img,.qr #qrc canvas{width:100%!important;height:100%!important}
+.qr span{font-size:clamp(12px,1.5vh,15px);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+
+/* progress + controls */
+#bar{position:fixed;left:0;bottom:0;height:2px;background:var(--brass);z-index:5;width:0}
+#ctl{position:fixed;right:18px;bottom:16px;z-index:6;display:flex;gap:6px;opacity:0;transition:opacity .4s}
+body:not(.idle) #ctl{opacity:1}
+#ctl button{font:400 14px 'Jost';min-width:44px;height:44px;padding:0 14px;border:1px solid var(--taupe);background:rgba(245,244,240,.92);color:var(--ink);cursor:pointer}
+#ctl button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+#hint{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:6;background:rgba(31,28,26,.85);color:var(--off);font-size:14px;padding:10px 16px;transition:opacity .6s}
+body.idle #hint{opacity:0}
+
+#show{height:100dvh}
+#ctl button.nofs{display:none}
+.cover .logo{--ls:min(clamp(48px,10vh,120px),8.6vw)}
+.close .logo{--ls:min(clamp(40px,7.5vh,88px),8vw)}
+
+/* phones and tablets held upright */
+@media (max-aspect-ratio:1/1){
+  .slide.left,.slide.right{flex-direction:column}
+  .ph{width:100%!important;height:56%}
+  .pl{padding:20px 22px 74px;justify-content:flex-start;gap:14px}
+  .top .logo{display:none}
+  .chap{margin-bottom:8px}
+  .name{font-size:clamp(26px,7.4vw,44px)}
+  .meta{margin-top:10px;font-size:15px}
+  .dims{font-size:14px}
+  .rule{margin:14px 0}
+  .foot{display:none}
+  .ct{font-size:clamp(56px,18vw,110px)}
+  .cs{font-size:16px}
+  .full .in{padding:6vh 7vw}
+  .cover .tag{margin-top:3vh}
+  .cover .sub{letter-spacing:.16em;line-height:1.7}
+  .close .in{grid-template-columns:1fr;gap:4vh;text-align:center;justify-items:center}
+  .close .lines{margin-top:3vh;font-size:16px}
+  #ctl{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:center}
+  #hint{width:calc(100% - 32px);text-align:center;font-size:13px}
+}
+/* phones held sideways */
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  .pl{padding:16px 22px}
+  .top .logo{--ls:16px}
+  .name{font-size:clamp(24px,7vh,36px)}
+  .meta{margin-top:8px;font-size:14px}
+  .dims{font-size:13px}
+  .rule{margin:10px 0}
+  .status{padding:7px 10px 6px}
+  .foot{display:none}
+  .ct{font-size:clamp(44px,18vh,90px);margin:1vh 0 2vh}
+  .cs{font-size:15px}
+  #ctl button{height:38px;min-width:38px}
+}
+@media (prefers-reduced-motion:reduce){.slide.on .ph img,.full.on .bg img{animation:none}.slide{transition:none}}
+</style>
+</head>
+<body>
+<div id="show" aria-live="polite"></div>
+<div id="bar"></div>
+<div id="hint">Click Full screen, then leave it playing. Arrow keys step through, space pauses.</div>
+<div id="ctl">
+  <button id="bPrev" aria-label="Previous">‹</button>
+  <button id="bPlay" aria-label="Pause">Pause</button>
+  <button id="bNext" aria-label="Next">›</button>
+  <button id="bFs">Full screen</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const LOGO = '<div class="logo"><div class="w"><span class="s1">STICKS</span><span class="p">+</span><span class="s2">STONES</span></div><div class="c">MIAMI</div></div>';
+
+const chapters = {
+  stone:{rn:'I', title:'Stone', line:'Travertine, marble, onyx and coquina. Vintage tables sourced across South Florida, restored and sealed.', bg:'p15'},
+  light:{rn:'II', title:'Light', line:'Sculptural lamps chosen for the glow as much as the form.', bg:'p18'},
+  form:{rn:'III', title:'Form', line:'Seating and storage with a story: design classics, rare craft and pieces over a century old.', bg:'p19'}
+};
+
+// From her Instagram captions. status: sold / available / null (not marked in the post)
+const pieces = [
+ ['stone','p43','Fluted oval travertine dining table','1970s · Seats eight','85" L × 43" W × 28" H','$4,200','sold'],
+ ['stone','p03','Round travertine dining table','Chunky profile · Restored and sealed','60" diameter','$3,900',null],
+ ['stone','p25','Oval travertine dining table','Beveled edge · Restored and sealed','70" L × 39.5" W × 29" H','$2,650','available'],
+ ['stone','p36','Travertine dining table','Veining through top and base · Restored and sealed','80" × 40" × 29" H','$2,900','sold'],
+ ['stone','p48','Solid travertine dining table','Seats eight · Refinished and sealed','','','available'],
+ ['stone','p21','Rose Aurora marble dining table','Rare vintage oval in Rose Aurora marble','72" L × 46" W × 29" H','$3,000','sold'],
+ ['stone','p24','Verde Guatemala marble dining table','Deep green marble with white veining','','$2,800','sold'],
+ ['stone','p12','Rosa Portugal marble dining table','Vintage pink marble','','','sold'],
+ ['stone','p34','Onyx and gold leaf dining table','1970s · Designed by Jean Charles','71" × 42.5" × 30"','','sold'],
+ ['stone','p15','Fior di Pesco marble coffee table','Vintage','','','sold'],
+ ['stone','p01','Rosso Levanto marble coffee table','Vintage','55" × 25.5" × 16"','$1,650','sold'],
+ ['stone','p30','Travertine and smoked glass coffee table','Sculpted travertine bases','42" L × 26" W × 15" H','','sold'],
+ ['stone','p45','Triangular nesting coffee tables','Granite · Circa 1980','55" W × 39.5" D · 16" and 12" H','',null],
+ ['stone','p38','Coquina stone console','1980s · Coral stone','70" W × 15" D × 29" H','','sold'],
+ ['stone','p05','Mactan stone waterfall console','Vintage','','','sold'],
+ ['stone','p22','Walnut travertine console','','56" W × 22" D','$800','available'],
+ ['stone','p40','Travertine sideboard','1980s · Stone International · Refurbished pale oak doors','','','available'],
+ ['light','p00','Sculptural shell lamp','Handmade · Circa 1980s','','','sold'],
+ ['light','p07','Murano glass floor lamp','Hand forged iron stem','','','sold'],
+ ['light','p10','Palm frond table lamp','Michael Taylor · Iron on a travertine base · Circa 1985','28.5" H','$250',null],
+ ['light','p17','Italian space age table lamps, pair','Glass and chrome','19" H × 16" D','$1,180 the pair',null],
+ ['light','p18','Sculptural floor lamp','1960s · Wicker and resin','71" H × 25" W × 12" D','$970',null],
+ ['form','p37','Le Corbusier LC1 armchairs, pair','Authentic, by Cassina','25.6" H × 23.6" W × 25.5" D','$3,500','sold'],
+ ['form','p02','Willy Rizzo style dining chairs, set of six','Dark brown leather with burgundy undertones','','','sold'],
+ ['form','p31','Willow bat slat lounge chairs, pair','1980s · English','27" W × 32" D × 32" H','$2,400 the pair','available'],
+ ['form','p06','Danish bentwood lounge chairs, pair','1970s · Original leather','','$720 the pair','available'],
+ ['form','p23','Rattan and leather armchair','Attributed to Antonio Budji Layug','40" H · 17" seat height','',null],
+ ['form','p27','Pencil reed side tables, pair','1970s · In the manner of Gabriella Crespi','24" D × 20" H','','sold'],
+ ['form','p13','Japanese tansu step chest','Antique · Brass hardware · Every drawer pulls smoothly','59" L × 53" H × 14⅝" D','$850',null],
+ ['form','p19','Apothecary cabinet','Late 1800s · 68 numbered compartments behind wooden doors','68" H × 45.5" W × 13" D','$2,300',null]
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show = document.getElementById('show');
+const slides = [];
+
+function add(html, cls, dur){
+  const d = document.createElement('section');
+  d.className = 'slide ' + cls;
+  d.innerHTML = html;
+  show.appendChild(d);
+  slides.push({el:d, dur});
+  return d;
+}
+
+// Cover
+add(`<div class="in">${LOGO}<div class="rule"></div><div class="tag">Curated vintage furniture</div><div class="sub" style="margin-top:2vh">Specializing in vintage stone tables</div></div>`, 'full cover', 7000);
+
+let last = null, n = 0, side = 0;
+for (const [ch, img, name, meta, dims, price, status] of pieces) {
+  if (ch !== last) {
+    const c = chapters[ch];
+    add(`<div class="bg"><img src="${img === c.bg ? c.bg : c.bg}.jpg" alt=""></div><div class="in light"><div class="rn">${c.rn}</div><div class="ct">${esc(c.title)}</div><div class="cs">${esc(c.line)}</div></div>`, 'full', 5500);
+    last = ch;
+  }
+  n++;
+  const st = status ? `<span class="status ${status}">${status === 'sold' ? 'Sold' : 'Available'}</span>` : '';
+  const pr = price && status !== 'sold' ? `<span class="price">${esc(price)}</span>` : '';
+  const s = add(`
+    <div class="ph"><img src="${img}.jpg" alt="${esc(name)}"></div>
+    <div class="pl">
+      <div class="top"><span class="num">No. ${String(n).padStart(2,'0')}</span>${LOGO}</div>
+      <div class="card">
+        <div class="chap">${esc(chapters[ch].title)}</div>
+        <div class="name">${esc(name)}</div>
+        ${meta ? `<div class="meta">${esc(meta)}</div>` : ''}
+        ${dims ? `<div class="dims">${esc(dims)}</div>` : ''}
+        ${(st || pr) ? `<div class="rule"></div><div class="tags">${st}${pr}</div>` : ''}
+      </div>
+      <div class="foot"><span>@sticksandstones.miami</span><span>View by appointment</span></div>
+    </div>`, side++ % 2 ? 'right' : 'left', 7500);
+  const im = s.querySelector('.ph img'), ph = s.querySelector('.ph');
+  const size = () => {
+    if (!im.naturalWidth) return;
+    const ar = im.naturalWidth / im.naturalHeight;
+    ph.style.width = `min(${(ar * 100).toFixed(2)}vh, 58vw)`;
+  };
+  im.complete ? size() : im.addEventListener('load', size);
+}
+
+// Close
+add(`<div class="in"><div>${LOGO}<div class="lines">Curated vintage furniture<br>View by appointment · Local delivery<br>South Florida</div><div class="handle">@sticksandstones.miami</div></div><div class="qr"><div id="qrc"></div><span>Follow the collection</span></div></div>`, 'full close', 9000);
+
+try {
+  new QRCode(document.getElementById('qrc'), {text:'https://www.instagram.com/sticksandstones.miami/', width:280, height:280, colorDark:'#1F1C1A', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
+} catch (e) { document.querySelector('.qr').style.display = 'none'; }
+
+if (location.hash === '#prices') document.body.classList.add('prices');
+addEventListener('hashchange', () => document.body.classList.toggle('prices', location.hash === '#prices'));
+
+// Playback
+let i = 0, playing = true, t = null, start = 0, remain = 0;
+const bar = document.getElementById('bar'), bPlay = document.getElementById('bPlay');
+function go(k){
+  slides[i].el.classList.remove('on');
+  i = (k + slides.length) % slides.length;
+  const s = slides[i].el;
+  s.classList.add('on');
+  s.querySelectorAll('img').forEach(im => { im.style.animation = 'none'; im.offsetWidth; im.style.animation = ''; });
+  const nx = slides[(i + 1) % slides.length].el.querySelector('img'); if (nx && !nx.complete) nx.decode?.().catch(()=>{});
+  schedule(slides[i].dur);
+}
+function schedule(ms){
+  clearTimeout(t); remain = ms; start = performance.now();
+  bar.style.transition = 'none'; bar.style.width = '0';
+  if (!playing) return;
+  requestAnimationFrame(() => { bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%'; });
+  t = setTimeout(() => go(i + 1), ms);
+}
+function toggle(){
+  playing = !playing; bPlay.textContent = playing ? 'Pause' : 'Play';
+  if (playing) schedule(slides[i].dur); else { clearTimeout(t); bar.style.transition = 'none'; }
+}
+document.getElementById('bPrev').onclick = () => go(i - 1);
+document.getElementById('bNext').onclick = () => go(i + 1);
+bPlay.onclick = toggle;
+document.getElementById('bFs').onclick = async () => {
+  try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (e) {}
+  try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (e) {}
+};
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') go(i + 1);
+  else if (e.key === 'ArrowLeft') go(i - 1);
+  else if (e.key === ' ') { e.preventDefault(); toggle(); }
+  else if (e.key === 'f' || e.key === 'F') document.getElementById('bFs').click();
+});
+// iPhone Safari has no full screen for pages: hide the button there
+if (!document.documentElement.requestFullscreen) document.getElementById('bFs').classList.add('nofs');
+// swipe left or right on a phone to step through
+let sx = null, sy = null;
+addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+  sx = null;
+}, {passive:true});
+if (matchMedia('(pointer:coarse)').matches) document.getElementById('hint').textContent = 'Swipe to step through. Tap Pause to stop the loop.';
+let idleT; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); };
+addEventListener('mousemove', wake); addEventListener('touchstart', wake, {passive:true}); wake();
+setTimeout(() => document.getElementById('hint').remove(), 9000);
+
+go(0);
+}
+</script>
+</body>
+</html>
