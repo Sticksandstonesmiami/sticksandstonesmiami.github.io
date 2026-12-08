@@ -276,6 +276,8 @@ body[data-view=about] .rock{padding-top:14px!important}body[data-view=about] .ro
 #looks{grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:0 2px}.look:first-child{grid-column:1;grid-row:1/3}.look:first-child .im{aspect-ratio:auto;height:calc(100% - 78px)}.look{height:100%;padding-bottom:40px}.look .im{aspect-ratio:1.18}
 .more{padding:30px 0 130px}.inroom{display:grid;grid-template-columns:1fr 1fr;align-items:center}.inroom .fr{aspect-ratio:1;max-height:88vh;width:100%}.fr img:nth-child(2){clip-path:inset(10% 31% 4% 31% round 34px)}.fr i{inset:10% 31% 4% 31%;border-radius:36px}header nav{gap:clamp(16px,2.6vw,44px)}}
 .fr img:nth-child(2){filter:sepia(.28) saturate(.85)}.inroom p{text-wrap:balance}@media(min-width:860px){.visit .links{gap:44px}}
+@media(max-width:859px){header.over{background:#fff}.hero{min-height:100svh;padding:var(--hd) 0 34px;justify-content:space-between}.hero>svg{display:none}.hero .dk{display:block;width:100%;overflow:hidden}.hero .dk img{width:112%;max-width:none;height:auto;margin:-78vw 0 0 -7.8%;filter:drop-shadow(0 26px 26px rgba(60,45,40,.3));animation:slab 2.4s cubic-bezier(.16,.84,.3,1) backwards}.dk .lock{font-size:min(12.4vw,6.6svh);margin-top:9vw;animation:fade 1.2s 1.4s backwards}.hero p{font-size:24px;padding-top:26px}.hero .ln{margin-top:18px}.rock{padding-top:56px!important}}
+.tu{border:solid #d9d6d0;border-width:1px 0 0 1px}
 </style></head><body>
 <header>
   <button class="mb" id="mo" aria-haspopup="dialog" aria-label="Menu"><i></i><span>Menu</span></button>
@@ -389,7 +391,7 @@ let P=[{"id": "willow-bat-chairs", "name": "Willow Bat Slat Lounge Chairs", "typ
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),img=(p,a)=>`<img src="${esc(p)}" alt="${esc(a)}" loading="lazy">`;
 const S=[['p01','Rosso Levanto','Oxblood and deep green, crossed with white. Quarried in Liguria, on the Italian coast.'],['p15','Fior di Pesco','Its name means peach blossom. A Tuscan marble, all blush, plum and gray.'],['p12','Rosa Portugal','Soft pink with warm veins, from the Alentejo region of Portugal.'],['p24','Verde Guatemala','Green so deep it reads as black at night. Despite the name, it comes from India.'],['p34','Onyx','Banded and translucent. Put a light behind it and it glows.']];
 const H=[['p43','Fluted travertine table'],['p37','LC1 armchairs by Cassina'],['p24','Verde Guatemala table'],['p38','Coquina stone console'],['p27','Pencil reed side tables'],['p00','Shell lamp'],['p30','Travertine and glass table'],['p02','Set of six leather chairs']];
-const hd=document.querySelector('header'),hs=()=>{hd.classList.toggle('over',view==='home'&&scrollY<(innerWidth<860?innerHeight*.62:500));document.getElementById('txt').classList.toggle('wait',view==='home'&&scrollY<160)};let view='home';addEventListener('scroll',hs,{passive:true});
+const hd=document.querySelector('header'),hs=()=>{hd.classList.toggle('over',view==='home'&&scrollY<(innerWidth<860?innerHeight*.55:500));document.getElementById('txt').classList.toggle('wait',view==='home'&&scrollY<160)};let view='home';addEventListener('scroll',hs,{passive:true});
 let ft='All',now=null;
 const lite=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('lit',x.isIntersecting)),{rootMargin:'-32% 0px -32% 0px'});
 
