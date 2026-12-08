@@ -1,301 +1,515 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sticks + Stones · Collection</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Vintage stone tables and rare finds, chosen one at a time in South Florida. Private viewings by appointment.">
+<meta property="og:title" content="Sticks + Stones Miami"><meta property="og:description" content="Vintage stone and rare finds. Private viewings by appointment."><meta property="og:type" content="website"><meta property="og:url" content="https://sticksandstonesmiami.github.io/"><meta property="og:image" content="https://sticksandstonesmiami.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<title>Sticks + Stones Miami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--off:#F5F4F0;--beige:#E7E2D6;--taupe:#C2B6A2;--brass:#9C8763;--ink:#1F1C1A;--soft:#5E5750;--char:#2B2724}
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{height:100%;background:var(--off);color:var(--ink);overflow:hidden}
-body{font:300 16px/1.5 'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body.idle{cursor:none}
-#show{position:fixed;inset:0}
-.slide{position:absolute;inset:0;display:flex;opacity:0;transition:opacity 1.4s ease;pointer-events:none;background:var(--off)}
-.slide.on{opacity:1;pointer-events:auto;z-index:2}
-.slide.left{flex-direction:row}.slide.right{flex-direction:row-reverse}
+:root{--ink:#141414;--soft:#5c5c5a;--line:#d9d9d6;--g:22px}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(42px,6vw,84px);letter-spacing:-.015em}
+.plus{position:relative;display:inline-block;width:1em;height:1em}
+.plus:before,.plus:after{content:"";position:absolute;background:currentColor}
+.plus:before{left:0;right:0;top:calc(50% - .75px);height:1.5px}.plus:after{top:0;bottom:0;left:calc(50% - .75px);width:1.5px}
+.name{display:flex;align-items:center;font:300 18px/1 'Cormorant Garamond',serif;letter-spacing:.13em;white-space:nowrap}.name b{font-weight:600}.name .plus{font-size:8px;margin:0 8px 0 6px}
+.lock{display:flex;flex-direction:column;align-items:center;font:300 1em/1 'Cormorant Garamond',serif;letter-spacing:.2em}
+.lock span:not(.plus){margin-right:-.2em}.lock .b{font-weight:600}.lock .plus{font-size:.3em;margin:.75em 0 .85em}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:var(--ink);color:#fff;transition:background .25s}
+.btn:hover{background:#3a3a38}
+.inv{background:#fff;color:var(--ink)}.inv:hover{background:#e6e6e3}
+header{position:fixed;z-index:5;top:0;left:0;right:0;height:64px;padding:0 var(--g);display:flex;align-items:center;justify-content:space-between;background:#fff}
+nav{display:flex;gap:22px;font-size:16px}nav a{padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .w{display:none}
 
-/* photo */
-.ph{position:relative;height:100%;flex:none;overflow:hidden;background:var(--beige)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 60%}
-.slide.on .ph img{animation:drift 9s ease-out forwards}
-.slide.right .ph img{transform-origin:40% 50%}
-@keyframes drift{from{transform:scale(1.0)}to{transform:scale(1.07)}}
+.hero p{font:300 31px/1.2 'Cormorant Garamond',serif;text-wrap:balance}.hero .btn{margin:26px var(--g) 0}
+section{padding:104px 0 0}
+.wrap{padding:0 var(--g);max-width:1440px;margin:0 auto}
 
-/* placard */
-.pl{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vh,64px) clamp(28px,5vw,88px)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-.num{font:400 clamp(13px,1.5vh,17px)/1 'Jost';letter-spacing:.08em;color:var(--soft)}
-.card{max-width:640px}
-.chap{font:italic 400 clamp(16px,2.2vh,24px)/1 'Cormorant Garamond',serif;color:var(--brass);margin-bottom:clamp(10px,2vh,22px)}
-.name{font:400 clamp(34px,6vh,72px)/1.04 'Cormorant Garamond',serif;letter-spacing:-.005em;text-wrap:balance}
-.meta{margin-top:clamp(14px,2.6vh,28px);font-size:clamp(15px,2vh,21px);color:var(--soft);line-height:1.55}
-.dims{margin-top:6px;font-size:clamp(14px,1.8vh,19px);color:var(--soft);letter-spacing:.02em}
-.rule{width:56px;height:1px;background:var(--taupe);margin:clamp(18px,3vh,32px) 0}
-.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.status{font:500 clamp(12px,1.5vh,15px)/1 'Jost';letter-spacing:.14em;text-transform:uppercase;padding:9px 14px 8px;border:1px solid var(--brass);color:var(--brass)}
-.status.available{background:var(--char);border-color:var(--char);color:var(--off)}
-.price{font:400 clamp(18px,2.4vh,26px)/1 'Cormorant Garamond',serif;color:var(--ink);display:none}
-body.prices .price{display:inline}
-.foot{display:flex;justify-content:space-between;align-items:flex-end;font-size:clamp(12px,1.5vh,15px);color:var(--soft);letter-spacing:.04em}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px var(--g) 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .pc{flex:0 0 78%;scroll-snap-align:center}
+.pc .im{display:block;aspect-ratio:4/5;overflow:hidden;background:#eee}
+.pc img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.pc:hover img{transform:scale(1.035)}
+.pc .n{display:block;font:400 25px/1.15 'Cormorant Garamond',serif;margin-top:16px}
+.pc .m{display:block;color:var(--soft);font-size:16px;margin-top:3px}
 
-/* logo (her current mark, set clean) */
-.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:var(--ink)}
-.logo .w{display:flex;align-items:baseline;font-family:'Cormorant Garamond',serif;font-size:var(--ls,22px);letter-spacing:.06em}
-.logo .s1{font-weight:300}.logo .p{font-weight:300;font-size:.8em;margin:0 .12em}.logo .s2{font-weight:700}
-.logo .c{font:400 calc(var(--ls,22px)*.3)/1 'Jost';letter-spacing:1em;padding-left:1em;margin-top:.55em}
-.light .logo{color:var(--off)}
+.stone{margin-top:112px;padding:0;background:var(--ink);color:#fff}
+.stone .view{position:relative;aspect-ratio:1/.8;overflow:hidden}
+.stone .view img{position:absolute;inset:0;opacity:0;transition:opacity .7s}
+.stone .view img.on{opacity:1}
+.stone .txt{padding:30px var(--g) 44px}
+.stone p{color:#c9c9c5;margin:10px 0 14px;max-width:34em}
+.names button{display:block;width:100%;font:300 31px/1 'Cormorant Garamond',serif;padding:8px 0;color:#8e8e8a;transition:color .3s}
+.names button[aria-pressed=true],.names button:hover{color:#fff}
+.names small{display:none;font:300 16px/1.4 Jost;color:#c9c9c5;margin-top:8px}
+.names button[aria-pressed=true] small{display:block}
 
-/* chapter + cover + close */
-.full{align-items:center;justify-content:center;text-align:center;flex-direction:column}
-.full .bg{position:absolute;inset:0}
-.full .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
-.full .bg::after{content:"";position:absolute;inset:0;background:rgba(31,28,26,.58)}
-.full.on .bg img{animation:drift 7s ease-out forwards}
-.full .in{position:relative;z-index:1;padding:6vh 8vw;max-width:1100px}
-.light{color:var(--off)}
-.rn{font:italic 300 clamp(22px,3.4vh,36px)/1 'Cormorant Garamond',serif;color:var(--taupe)}
-.ct{font:300 clamp(56px,13vh,150px)/1 'Cormorant Garamond',serif;letter-spacing:.02em;margin:2vh 0 3vh}
-.cs{font-size:clamp(16px,2.3vh,24px);line-height:1.6;color:#E9E3D8;max-width:720px;margin:0 auto}
-.cover{background:var(--off)}
-.cover .logo{--ls:clamp(48px,10vh,120px)}
-.cover .tag{margin-top:5vh;font:italic 300 clamp(20px,3.2vh,34px)/1.4 'Cormorant Garamond',serif;color:var(--soft)}
-.cover .rule{margin:4vh auto}
-.cover .sub{font-size:clamp(13px,1.8vh,18px);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
-.close{background:var(--beige)}
-.close .in{display:grid;grid-template-columns:auto auto;gap:6vw;align-items:center;text-align:left}
-.close .logo{--ls:clamp(40px,7.5vh,88px)}
-.close .lines{margin-top:4vh;font-size:clamp(16px,2.3vh,24px);line-height:1.9;color:var(--soft)}
-.close .handle{font:400 clamp(26px,4vh,44px)/1.2 'Cormorant Garamond',serif;color:var(--ink);margin-top:2vh}
-.qr{background:#fff;padding:clamp(12px,2vh,22px);display:flex;flex-direction:column;align-items:center;gap:12px}
-.qr #qrc{width:clamp(150px,26vh,280px);height:clamp(150px,26vh,280px)}
-.qr #qrc img,.qr #qrc canvas{width:100%!important;height:100%!important}
-.qr span{font-size:clamp(12px,1.5vh,15px);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.story .ph{aspect-ratio:642/840}
+.story .tx{padding:40px var(--g) 0}
+.story .tx p{margin-top:20px;max-width:34em}
+.story .btn{margin-top:30px}
+.drop{font:italic 300 25px/1.3 'Cormorant Garamond',serif}
 
-/* progress + controls */
-#bar{position:fixed;left:0;bottom:0;height:2px;background:var(--brass);z-index:5;width:0}
-#ctl{position:fixed;right:18px;bottom:16px;z-index:6;display:flex;gap:6px;opacity:0;transition:opacity .4s}
-body:not(.idle) #ctl{opacity:1}
-#ctl button{font:400 14px 'Jost';min-width:44px;height:44px;padding:0 14px;border:1px solid var(--taupe);background:rgba(245,244,240,.92);color:var(--ink);cursor:pointer}
-#ctl button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-#hint{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:6;background:rgba(31,28,26,.85);color:var(--off);font-size:14px;padding:10px 16px;transition:opacity .6s}
-body.idle #hint{opacity:0}
+.homes{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:34px}
+.homes figure .im{aspect-ratio:1}.homes figcaption{font:400 20px/1.2 'Cormorant Garamond',serif;margin-top:10px}
 
-#show{height:100dvh}
-#ctl button.nofs{display:none}
-.cover .logo{--ls:min(clamp(48px,10vh,120px),8.6vw)}
-.close .logo{--ls:min(clamp(40px,7.5vh,88px),8vw)}
+.visit{margin-top:112px;padding:96px var(--g) 84px;background:var(--ink);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center}
+.visit .lock{font-size:min(13vw,92px)}
+.visit .d{font:300 28px/1.25 'Cormorant Garamond',serif;margin:56px 0 30px;max-width:17em;text-wrap:balance}
+.visit .f{margin-top:60px;color:#c9c9c5;font-size:16px}
 
-/* phones and tablets held upright */
-@media (max-aspect-ratio:1/1){
-  .slide.left,.slide.right{flex-direction:column}
-  .ph{width:100%!important;height:56%}
-  .pl{padding:20px 22px 74px;justify-content:flex-start;gap:14px}
-  .top .logo{display:none}
-  .chap{margin-bottom:8px}
-  .name{font-size:clamp(26px,7.4vw,44px)}
-  .meta{margin-top:10px;font-size:15px}
-  .dims{font-size:14px}
-  .rule{margin:14px 0}
-  .foot{display:none}
-  .ct{font-size:clamp(56px,18vw,110px)}
-  .cs{font-size:16px}
-  .full .in{padding:6vh 7vw}
-  .cover .tag{margin-top:3vh}
-  .cover .sub{letter-spacing:.16em;line-height:1.7}
-  .close .in{grid-template-columns:1fr;gap:4vh;text-align:center;justify-items:center}
-  .close .lines{margin-top:3vh;font-size:16px}
-  #ctl{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:center}
-  #hint{width:calc(100% - 32px);text-align:center;font-size:13px}
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--ink)}
+dialog[open]{display:block;overflow:auto}
+dialog .ph{aspect-ratio:1/.8;background:#eee}
+dialog .tx{padding:32px var(--g) 40px}
+dialog h3{font-size:43px;letter-spacing:-.01em}
+dialog dl{display:grid;grid-template-columns:6em 1fr;gap:10px 14px;margin:26px 0 32px;padding-top:24px;border-top:1px solid var(--line)}
+dialog dt{color:var(--soft)}
+dialog .btn{width:100%;justify-content:center}
+dialog .x{position:fixed;z-index:2;right:14px;top:14px;min-height:46px;padding:0 20px;background:#fff}
+
+@media(min-width:860px){
+  :root{--g:48px}
+  header{height:84px}nav{gap:40px}nav .w{display:block}.name{font-size:25px}.name .plus{font-size:11px;margin:0 12px 0 9px}
+  section{padding-top:160px}
+  .rail{display:grid;grid-template-columns:repeat(12,1fr);gap:72px 32px;padding:64px var(--g) 0;max-width:1440px;margin:0 auto;overflow:visible}
+  .rail .pc:nth-child(1){grid-column:1/6}.rail .pc:nth-child(2){grid-column:7/13;margin-top:120px}
+  .rail .pc:nth-child(3){grid-column:1/5}.rail .pc:nth-child(4){grid-column:5/9}.rail .pc:nth-child(5){grid-column:9/13}
+  .pc .n{font-size:29px}
+  .stone{display:grid;grid-template-columns:1fr 1fr;margin-top:170px}
+  .stone .view{aspect-ratio:auto;min-height:860px}
+  .stone .txt{padding:90px 7vw 90px 6vw;align-self:center}
+  .names button{font-size:48px;padding:13px 0}.stone p{margin:16px 0 34px}
+  .story{display:grid;grid-template-columns:5fr 6fr;gap:7vw;align-items:center;max-width:1440px;margin:0 auto;padding-left:var(--g);padding-right:var(--g)}
+  .story .tx{padding:0}
+  .homes{grid-template-columns:repeat(4,1fr);gap:44px 28px;margin-top:60px}
+  .visit{margin-top:170px;padding-top:150px}
+  dialog{margin:auto;width:min(1080px,92vw);height:min(720px,88vh)}dialog::backdrop{background:rgba(20,20,20,.6)}
+  dialog[open]{display:grid;grid-template-columns:1fr 1fr}
+  dialog .ph{aspect-ratio:auto;height:100%}dialog .tx{align-self:center;padding:48px}dialog .x{position:absolute}
 }
-/* phones held sideways */
-@media (max-height:520px) and (min-aspect-ratio:1/1){
-  .pl{padding:16px 22px}
-  .top .logo{--ls:16px}
-  .name{font-size:clamp(24px,7vh,36px)}
-  .meta{margin-top:8px;font-size:14px}
-  .dims{font-size:13px}
-  .rule{margin:10px 0}
-  .status{padding:7px 10px 6px}
-  .foot{display:none}
-  .ct{font-size:clamp(44px,18vh,90px);margin:1vh 0 2vh}
-  .cs{font-size:15px}
-  #ctl button{height:38px;min-width:38px}
+
+.hero{padding:0}.hero svg{display:block;width:100%;height:auto;fill:#141414}.hero .dk{display:none}
+.hero p{padding:44px var(--g) 0}
+header{transition:transform .35s}header.over{transform:translateY(-100%)}
+:focus-visible{outline-offset:3px}.rail{align-items:flex-start}.drop{text-wrap:balance}
+@media(min-width:860px){header.over{transform:none}
+.hero{display:block;min-height:0;max-height:none;text-align:center}.hero svg{display:none}.hero .dk{display:grid}.hero p{margin:0 auto;padding-top:0}.hero .btn{margin:30px auto 0}}
+
+h2{text-align:center}.hero p{text-align:center}.hero .btn{margin:26px auto 0}.hero{display:flex;flex-direction:column;align-items:center}
+.stone{background:#f3f3f1;color:var(--ink)}.stone h2{text-align:left}.stone p{color:var(--soft)}
+.names button{color:#7d7d79}.names button[aria-pressed=true],.names button:hover{color:var(--ink)}.names small{color:var(--soft)}
+.story .tx{text-align:center}.story .tx p{margin-left:auto;margin-right:auto}
+.visit{background:#f3f3f1;color:var(--ink)}.visit .btn{background:var(--ink);color:#fff}.visit .f{color:var(--soft)}
+@media(min-width:860px){.hero .dk{display:block;width:100%;overflow:hidden}.dk img{height:auto;margin-top:-86vw;filter:drop-shadow(0 40px 40px rgba(60,45,40,.34))}.dk .lock{font-size:min(6vw,90px);margin-top:-3vw}.hero p{padding-top:40px;font-size:38px}.rail .pc:nth-child(3){grid-column:1/7}.rail .pc:nth-child(4){grid-column:7/13}}
+
+@keyframes slab{from{transform:translateY(-34%)}}@keyframes fade{from{opacity:0}}
+.hero image{animation:slab 2.4s cubic-bezier(.16,.84,.3,1) backwards}.hero svg text,.hero svg path{animation:fade 1.1s 1.5s backwards}.hero svg text:nth-of-type(2){animation-delay:2s}.hero svg text:nth-of-type(3){animation-delay:2.5s}
+.hero{overflow:hidden}.hero .second{display:inline-block;margin-top:12px;padding:12px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.name{font-size:19px}nav .jn{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.findme{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 24px;background:var(--ink);color:#fff;text-align:center}
+.findme:hover{background:#3a3a38}
+.trade p.in{margin:18px auto 30px;max-width:30em;text-align:center}
+.trade details{border-bottom:1px solid var(--line)}.trade details:first-of-type{border-top:1px solid var(--line)}
+.trade summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:74px;font:400 28px/1.1 'Cormorant Garamond',serif}
+.trade summary::-webkit-details-marker{display:none}.trade summary .plus{flex:none;font-size:15px;transition:transform .3s}.trade details[open] .plus{transform:rotate(45deg)}
+.trade details p{padding:0 34px 12px 0;max-width:36em}
+.trade details button{display:block;padding:12px 0 24px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.list{margin-top:112px;padding:0 0 84px;background:#f3f3f1;overflow:hidden}
+.list .sl{height:250px;overflow:hidden;position:relative;background:#fff}.list .sl img{position:absolute;left:50%;bottom:0;height:auto;transform:translateX(-50%);min-width:106%}
+.list h2{padding-top:64px}.list .in{text-align:center;margin:18px auto 36px;max-width:25em}
+.list form{max-width:560px;margin:0 auto;padding:0 var(--g)}
+.list label.f{display:block;margin-bottom:22px;color:var(--soft);font-size:16px}
+.list input:not([type=checkbox]),.list textarea{display:block;width:100%;font:300 19px/1.4 Jost;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #8d8d89;border-radius:0;padding:8px 0 10px;min-height:46px}
+.list input:focus,.list textarea:focus{outline:0;border-bottom:2px solid var(--ink);padding-bottom:9px}
+.list textarea{resize:vertical}.list fieldset{border:0;padding:0;margin:8px 0 26px}.list legend{color:var(--soft);font-size:16px;padding:0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #8d8d89;cursor:pointer}.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.ok{display:grid;grid-template-columns:24px 1fr;gap:14px;font-size:15px;line-height:1.5;color:var(--soft);margin:4px 0 28px}.ok input{width:22px;height:22px;margin:1px 0 0;accent-color:#141414}
+.list form .btn{width:100%;justify-content:center;min-height:58px;font-size:18px}
+.err{color:#9c1c1c;font-size:16px;min-height:1.6em;margin-bottom:6px}
+.done{text-align:center;padding:0 var(--g)}.done h3{font-size:44px;margin-bottom:14px}.done a{text-decoration:underline;text-underline-offset:4px}
+.visit{margin-top:0;background:#fff}.visit .links{display:flex;flex-direction:column;gap:2px;margin-top:38px}.visit .links a{padding:11px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.visit .f{margin-top:38px}
+dialog .tx .btn+a{display:block;text-align:center;padding:18px 0 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.bar{position:fixed;z-index:4;left:0;right:0;bottom:0;min-height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;transform:translateY(110%);transition:transform .35s;visibility:hidden}.bar.on{transform:none;visibility:visible}
+section[id],.list{scroll-margin-top:0}
+@media(min-width:860px){.bar{display:none}.name{font-size:25px}
+.hero .dk img{animation:slab 2.4s cubic-bezier(.16,.84,.3,1) backwards}
+.trade .wrap{display:grid;grid-template-columns:5fr 6fr;grid-template-rows:auto 1fr;gap:0 8vw;align-items:start}.trade h2,.trade p.in{text-align:left;margin-left:0;grid-column:1}.trade .acc{grid-column:2;grid-row:1/3}.trade summary{font-size:36px;min-height:96px}
+.list{margin-top:170px}.list .sl{display:none}.list h2{padding-top:90px}.visit{padding-top:130px}.visit .links{flex-direction:row;gap:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+[hidden]{display:none!important}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s,transform 1.1s cubic-bezier(.16,.84,.3,1)}.rv.in{opacity:1;transform:none}
+nav .w{display:none}section{scroll-margin-top:30px}
+.filt{display:flex;gap:26px;justify-content:flex-start;margin-top:22px;padding:0 var(--g);overflow-x:auto;scrollbar-width:none}.filt::-webkit-scrollbar{display:none}
+.filt button{padding:10px 0;color:var(--soft);border-bottom:1px solid transparent;white-space:nowrap}.filt [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.rail .pc{position:relative}.pc .pr{display:block;margin-top:5px}.pc .st{position:absolute;left:0;top:0;background:#fff;padding:7px 14px 8px 0;font-size:16px}
+.one{padding:118px var(--g) 0;text-align:center}.one p{font:300 clamp(46px,8.4vw,124px)/1 'Cormorant Garamond',serif;letter-spacing:-.02em;text-wrap:balance}.one i{font-weight:300}
+.stone .note{min-height:5em;margin:18px 0 0}.names small{display:none!important}
+.about{display:block}.about .ph{aspect-ratio:1;overflow:hidden}.about .tx{padding:44px var(--g) 0}.about h2{text-align:left}.about .tx p{margin-top:20px;max-width:32em}
+.fit{border-top:1px solid var(--line);margin-top:30px;padding-top:24px}.fit h4{font:400 28px/1.1 'Cormorant Garamond',serif}.fit svg{display:block;width:100%;height:auto;max-height:300px;margin:16px 0 8px}.fit label{display:grid;grid-template-columns:4.2em 1fr 3.6em;gap:12px;align-items:center;min-height:44px;color:var(--soft)}.fit input{accent-color:#141414;width:100%}.fit output{text-align:right;color:var(--ink)}.fit .v{margin-top:8px}
+form.fm label.f{display:block;margin-bottom:20px;color:var(--soft);font-size:16px}
+form.fm input:not([type=checkbox]):not([type=radio]),form.fm textarea{display:block;width:100%;font:300 19px/1.4 Jost;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #8d8d89;border-radius:0;padding:8px 0 10px;min-height:46px}
+form.fm input:focus,form.fm textarea:focus{outline:0;border-bottom:2px solid var(--ink);padding-bottom:9px}
+form.fm fieldset{border:0;padding:0;margin:8px 0 24px}form.fm legend{color:var(--soft);font-size:16px;padding:0;margin-bottom:10px}
+form.fm .btn{width:100%;justify-content:center;min-height:58px;font-size:18px}.hp{position:absolute;left:-9999px}
+.fmdone{padding:10px 0}.fmdone h3{font-size:38px;margin-bottom:10px}.fmdone a{text-decoration:underline;text-underline-offset:4px}
+dialog .note2{color:var(--soft);margin-top:14px;text-align:center;font-size:16px}dialog form{margin-top:4px}dialog .ask{margin-top:0}
+.des .lead{text-align:center;max-width:27em;margin:18px auto 0}.des ol{list-style:none;padding:0;margin:44px 0 0}.des li{padding:20px 0;border-top:1px solid var(--line)}.des li b{display:block;font:400 27px/1.15 'Cormorant Garamond',serif;margin-bottom:4px}
+.des form{margin-top:34px;background:#f3f3f1;padding:38px var(--g) 44px;margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1)}.des form h3{font-size:38px;margin-bottom:26px}
+.ig{text-align:center}.ig a.h{display:inline-block;padding:14px 0 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.ig .g{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:34px}.ig .g a{aspect-ratio:1;overflow:hidden}.ig .g img{transition:transform 1s}.ig .g a:hover img{transform:scale(1.04)}
+.list form,.list .fmdone{max-width:560px;margin:0 auto;padding:0 var(--g)}.list .fmdone{text-align:center}.visit .btn{margin-top:4px}
+@media(min-width:860px){
+nav .w{display:block}.filt{justify-content:center;gap:40px;margin-top:34px}
+.rail{grid-template-columns:repeat(3,1fr);gap:72px 32px}.rail .pc:nth-child(n){grid-column:auto;margin:0}
+.one{padding-top:190px}
+.about{display:grid;grid-template-columns:6fr 5fr;gap:8vw;align-items:center;max-width:1440px;margin:0 auto;padding-left:var(--g);padding-right:var(--g)}.about .tx{padding:0}
+.des .wrap{display:grid;grid-template-columns:5fr 6fr;gap:0 8vw;align-items:start}.des h2,.des .lead{text-align:left;margin-left:0}.des form{margin:0;padding:48px;grid-column:2;grid-row:1}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.ig .g{grid-template-columns:repeat(6,1fr)}
+dialog[open]{overflow:hidden}dialog .tx{align-self:stretch;overflow:auto}dialog .ph{min-height:0}
 }
-@media (prefers-reduced-motion:reduce){.slide.on .ph img,.full.on .bg img{animation:none}.slide{transition:none}}
-</style>
-</head>
-<body>
-<div id="show" aria-live="polite"></div>
-<div id="bar"></div>
-<div id="hint">Click Full screen, then leave it playing. Arrow keys step through, space pauses.</div>
-<div id="ctl">
-  <button id="bPrev" aria-label="Previous">‹</button>
-  <button id="bPlay" aria-label="Pause">Pause</button>
-  <button id="bNext" aria-label="Next">›</button>
-  <button id="bFs">Full screen</button>
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+@media(max-width:859px){.des .two+fieldset+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.des .two label{align-self:end}}
+
+.acts{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:12px}.acts>*{padding:11px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.svc{margin-top:34px;border-bottom:1px solid var(--line)}.svc button{display:block;width:100%;padding:20px 0;border-top:1px solid var(--line);color:var(--soft)}.svc b{display:block;font:300 31px/1.1 'Cormorant Garamond',serif;margin-bottom:6px;color:#7d7d79}.svc [aria-pressed=true] b,.svc button:hover b{color:var(--ink)}.svc [aria-pressed=true]{color:var(--ink)}
+.two.sm{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.two.sm label{align-self:end}form.fm input[type=file]{border:0!important;font-size:16px!important}
+#room{background:#fff;overflow:hidden}#room[open]{display:block}#room .start{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px var(--g)}#room .start h3{font-size:46px}#room .start p{max-width:25em;margin:16px 0 28px}#room label.btn{width:auto;cursor:pointer;position:relative}#room label.btn:focus-within{outline:2px solid var(--ink);outline-offset:3px}#room label.btn input{position:absolute;opacity:0;inset:0;cursor:pointer}
+#room .stage{height:100%;display:flex;flex-direction:column}#room .cv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#f3f3f1}#room canvas{max-width:100%;max-height:100%;touch-action:none;cursor:grab}
+#room .ctl{padding:12px var(--g) calc(16px + env(safe-area-inset-bottom))}#room .ctl p{color:var(--soft);font-size:16px;text-align:center;margin:2px 0 10px}.picks{display:flex;gap:8px;overflow-x:auto;padding:3px}.picks button{flex:0 0 54px;height:54px;opacity:.5}.picks [aria-pressed=true]{opacity:1;outline:2px solid var(--ink);outline-offset:1px}.sl2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sl2 label{display:flex;gap:10px;align-items:center;min-height:46px;color:var(--soft)}.sl2 input{width:100%;accent-color:#141414}.ab{display:flex;gap:22px;align-items:center}.ab button:not(.btn){min-height:46px;white-space:nowrap;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}#room .ab .btn{flex:1;width:auto}
+@media(min-width:860px){#room[open]{display:block}#room .ctl{max-width:820px;margin:0 auto;width:100%}#room{height:min(860px,94vh)}}
+#room .up{position:relative;margin-top:14px;padding:12px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;cursor:pointer}#room .up input{position:absolute;opacity:0;inset:0;width:100%;cursor:pointer}#room .up:focus-within{outline:2px solid var(--ink)}#room .start .btn{width:auto}#vid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}#vid[hidden]{display:block!important}
+.list .in,.stone p{text-wrap:balance}
+:root{--noir:#0b0b0b;--hd:64px}
+body{font-size:16px}
+h2{font-size:clamp(27px,3.5vw,50px);line-height:1.25;letter-spacing:.13em;text-transform:uppercase;font-weight:300}
+h3,dialog h3,.fmdone h3,.des form h3,#room .start h3{font-size:27px!important;line-height:1.25;letter-spacing:.08em!important;text-transform:uppercase}
+.btn,.findme,form.fm .btn{font-size:13px!important;letter-spacing:.16em;text-transform:uppercase;justify-content:center;min-height:56px;padding:0 34px;font-weight:400}
+.ln,header nav a,.mb,.tu,.mf a,.visit .links a,.ig a.h,.acts>*,.filt button,dialog .x,.ab button:not(.btn),#room .up{font:400 13px/1.3 Jost,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important}
+.ln{display:inline-block;padding:16px 0 10px;border-bottom:1px solid}
+.turn{animation:fade .9s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+header,header.over{height:var(--hd);transform:none!important;display:grid;grid-template-columns:1fr auto 1fr;transition:background .6s;background:#fff}
+header .name{grid-column:2;transition:opacity .6s}header.over{background:none}header.over .name{opacity:0;visibility:hidden}header nav{display:none}
+.mb{display:inline-flex;align-items:center;gap:14px;min-width:48px;min-height:48px;margin-left:-4px;padding:0 4px;justify-self:start}.mb i{display:block;position:relative;width:26px;height:9px}.mb i:before,.mb i:after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor}.mb i:before{top:0}.mb i:after{bottom:0}.mb span{display:none}
+#menu{background:var(--noir);color:#fff;width:100%;height:100dvh;margin:0;overflow:hidden}#menu[open]{display:grid;grid-template-rows:var(--hd) 1fr auto;justify-items:center;animation:fade .7s}
+#menu picture{position:absolute;inset:0;animation:drift 14s ease-out both}#menu picture img,.noir picture img{height:100%}#menu picture:after{content:"";position:absolute;inset:0;background:rgba(8,8,8,.74)}@keyframes drift{from{transform:scale(1.18)}}
+#menu>*:not(picture){position:relative}#menu .name{grid-row:1;grid-column:1;align-self:center}#menu .mx{grid-row:1;grid-column:1;align-self:center;margin-left:calc(var(--g) - 4px);z-index:1}.mx i:before{top:4px;transform:rotate(45deg)}.mx i:after{bottom:4px;transform:rotate(-45deg)}
+.ml{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}.ml a{font:300 min(5.6vw,24px)/1.2 'Cormorant Garamond',serif;letter-spacing:.15em;margin-right:-.15em;text-transform:uppercase;padding:17px 0;text-decoration:none!important;animation:rise 1.2s cubic-bezier(.16,.84,.3,1) backwards}.ml a[aria-current]{font-weight:600}
+.ml a:nth-child(1){animation-delay:.25s}.ml a:nth-child(2){animation-delay:.35s}.ml a:nth-child(3){animation-delay:.45s}.ml a:nth-child(4){animation-delay:.55s}.ml a:nth-child(5){animation-delay:.65s}
+.mf{display:flex;gap:44px;padding:0 var(--g) calc(34px + env(safe-area-inset-bottom))}.mf a{padding:12px 0}
+.tu{position:fixed;z-index:4;right:0;bottom:0;background:#fff;color:var(--ink);padding:21px 24px calc(21px + env(safe-area-inset-bottom));transition:background .5s,color .5s,opacity .9s,visibility .9s}.tu b{display:none;font-weight:400}.tu:hover{background:var(--ink);color:#fff}
+.hero{padding-bottom:104px}.hero p{font:300 26px/1.35 'Cormorant Garamond',serif;max-width:17em;padding-top:30px}.hero .ln{margin-top:26px}
+.noir{position:relative;padding:0;height:100svh;min-height:560px;background:var(--noir);color:#fff;overflow:hidden;display:grid;place-items:center}
+.noir picture{position:absolute;inset:-12% 0}.noir picture:after{content:"";position:absolute;inset:0;background:rgba(8,8,8,.42)}
+.noir p{position:relative;font:300 clamp(54px,15.5vw,64px)/1.26 'Cormorant Garamond',serif;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;text-align:center}.noir b{font-weight:600}
+@supports(animation-timeline:view()){.noir picture{animation:pan linear both;animation-timeline:view()}@keyframes pan{from{transform:translateY(-8%)}to{transform:translateY(8%)}}}
+#scenes{background:var(--noir);color:#fff}
+.scene{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:84svh;padding:60px 5vw;text-align:center;overflow:hidden}
+.scene:before{content:"";position:absolute;left:50%;top:40%;width:150vmin;height:110vmin;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#35332f,#0b0b0b00);opacity:0;transition:opacity 2.4s}
+.scene img{position:relative;width:auto;height:auto;max-width:100%;max-height:52svh;object-fit:contain;filter:brightness(0) saturate(.7);transform:scale(.97);transition:filter 2.6s cubic-bezier(.3,0,.2,1),transform 3s cubic-bezier(.16,.84,.3,1);-webkit-box-reflect:below 0 linear-gradient(transparent 74%,#ffffff22)}
+.scene .n{position:relative;margin-top:88px;font:300 22px/1.35 'Cormorant Garamond',serif;letter-spacing:.13em;text-transform:uppercase;text-wrap:balance}.scene .pr{position:relative;margin-top:8px;color:#c9c9c5}.scene .n,.scene .pr{opacity:0;transition:opacity 1.6s 1s}
+.scene.lit:before{opacity:1}.scene.lit img{filter:brightness(1.04) saturate(.85);transform:none}.scene.lit .n,.scene.lit .pr{opacity:1}
+.more{background:var(--noir);color:#fff;text-align:center;padding:20px 0 110px}
+body:not([data-view=home]) main{padding-top:var(--hd)}body:not([data-view=home]) main>section{padding-top:60px;margin-top:0}
+.filt{justify-content:safe center;margin-top:18px}.filt button{border:0;padding:14px 0}.filt [aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1px}
+.rail,.rail.w{display:grid;grid-template-columns:1fr 1fr;gap:0 2px;padding:30px 0 0;max-width:none;overflow:visible}.rail .pc{text-align:center;padding-bottom:44px}
+.rail .pc .im{aspect-ratio:4/5}.rail .pc .n{font:400 13px/1.5 Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:20px;padding:0 10px;text-wrap:balance}.rail .pc .m{display:none}.rail .pc .pr{color:var(--soft);font-size:15px;margin-top:4px}.pc .st{left:10px;top:10px;padding:5px 12px;font-size:14px}
+.pc img,.story img,.about img,.homes img,.ig .g img{filter:grayscale(1) contrast(1.08);transition:filter 1.1s,transform 2s cubic-bezier(.16,.84,.3,1)}.pc.lit img,.pc:hover img,.pc:focus-visible img,.homes figure:hover img,.ig .g a:hover img{filter:none}
+.homes figcaption{font:400 13px/1.5 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center}.homes{gap:36px 2px;margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1)}
+.stone,.list,.des form{background:#fff}body[data-view=stone] .stone{padding:0!important;min-height:calc(100svh - var(--hd))}.stone .kt{padding:44px var(--g) 64px}.stone h2{text-align:left}.names{margin-top:18px}.names button{font:300 25px/1.2 'Cormorant Garamond',serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 0;color:#767672}
+.about h2,.story h2{text-align:center}.about .tx{text-align:center}.about .tx p{margin-left:auto;margin-right:auto}body[data-view=about] .about{padding-top:0!important}.drop{font-size:24px}
+.svc b{font:300 23px/1.25 'Cormorant Garamond',serif;letter-spacing:.09em;text-transform:uppercase}.svc button{padding:24px 0}.des form{padding-left:var(--g);padding-right:var(--g)}
+body[data-view=list] .list{min-height:72svh}.list h2{padding-top:0}
+dialog dl{border:0;padding-top:0}.fit,.svc,.svc button{border-color:#e6e6e3}.fit h4{font:300 22px/1.2 'Cormorant Garamond',serif;letter-spacing:.1em;text-transform:uppercase}
+.ig{padding-bottom:0}.ig h2{display:none}.ig .g{gap:2px;margin-top:28px}
+.visit,.visit .btn{background:var(--noir);color:#fff}.visit{margin-top:104px;padding:96px var(--g) 130px}body[data-view=home] .visit{margin-top:2px}.visit .lock{flex-direction:row;font-size:8.9vw;letter-spacing:.1em}.visit .lock span:not(.plus){margin-right:-.1em}.visit .lock .plus{font-size:.42em;margin:0 .6em 0 .75em}.visit .d{font-size:22px;margin:44px 0 10px}.visit .btn{padding:0;min-height:0;border-bottom:1px solid;padding:16px 0 8px}.visit .links{margin-top:30px;gap:0}.visit .links a{text-transform:none!important;letter-spacing:.03em;font-size:15px!important;color:#c9c9c5;padding:12px 0}
+@media(max-width:859px){.tu.wait{opacity:0;visibility:hidden}.story{padding-top:0}.story .ph{aspect-ratio:4/5}}
+@media(min-width:860px){:root{--hd:118px}
+header,header.over{grid-template:1fr auto/1fr;justify-items:center;padding-top:24px;padding-bottom:20px}header .mb{display:none}header .name{grid-column:1;font-size:29px}header nav{display:flex;gap:clamp(22px,3.4vw,52px)}header nav a{padding:8px 0;position:relative}header nav a:after{content:"";position:absolute;left:0;right:.14em;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .7s cubic-bezier(.16,.84,.3,1)}header nav a:hover:after,header nav a[aria-current]:after{transform:none}
+header.over{height:72px;grid-template:auto/1fr;padding:0;align-items:center;background:#fff!important}header.over .name{display:none}
+.tu{padding:24px 30px}.tu b{display:inline;margin-left:14px;letter-spacing:.06em}
+.hero{padding-bottom:150px}.hero p{font-size:32px;padding-top:34px}
+.noir p{font-size:min(8.6vw,132px)}.scene{min-height:100vh}.scene img{width:min(56vw,860px);max-height:56vh}.scene .n{font-size:28px}
+body:not([data-view=home]) main>section{padding-top:70px}
+.rail,.rail.w{grid-template-columns:repeat(3,1fr);padding-top:44px}.rail .pc:nth-child(n){grid-column:auto}.rail .pc .im,.rail.w .pc .im{height:min(38vw,620px);aspect-ratio:auto}.rail.w .pc:nth-child(1),.rail.w .pc:nth-child(7){grid-column:span 2}.rail .pc{padding-bottom:64px}
+.homes{gap:48px 2px}.stone .view{min-height:calc(100svh - var(--hd))}.stone .kt{align-self:center;padding:60px 7vw}.names button{font-size:32px}
+.about,.story{max-width:none;padding-left:0;padding-right:0;gap:0;grid-template-columns:1fr 1fr}.about .tx,.story .tx{padding:0 7vw}.about .ph{aspect-ratio:auto;height:calc(100svh - var(--hd));min-height:560px}.story .ph{aspect-ratio:1;max-height:92vh;width:100%}.story .tx{order:-1}body[data-view=about] .story{padding-top:2px!important}
+.visit{margin-top:150px;padding:140px var(--g)}.visit .lock{font-size:8.4vw}.ig .g{grid-template-columns:repeat(6,1fr)}
+#dlg{width:100vw;height:100dvh;margin:0}#dlg[open]{grid-template-columns:1.35fr 1fr}#dlg .tx{padding:90px 6vw 60px}}
+@media(prefers-reduced-motion:reduce){.scene img{filter:none;transform:none}.scene:before,.scene .n,.scene .pr{opacity:1}}
+header{transition:background .6s,color .6s}header.dk{background:var(--noir)!important;color:#fff}.scene[data-id=oval-travertine-table] img{-webkit-box-reflect:unset}
+main>section{scroll-margin-top:400px}#help{scroll-margin-top:calc(var(--hd) + 16px)}.stone .view img{transform:scale(1.34)}
+
+:root{--noir:#120c08}.noir picture:after{background:rgba(20,11,6,.3)}#menu picture:after{background:rgba(20,11,6,.56)}.scene:before{background:radial-gradient(closest-side,#3d3129,#120c0800)}.noir p{text-shadow:0 2px 34px rgba(14,7,3,.75)}.ml a{text-shadow:0 1px 18px rgba(14,7,3,.8)}
+.rock{position:relative;background:var(--noir);color:#fff;padding:0!important;overflow:hidden}.rock img{width:92%;height:auto;animation:lamp 3s .2s cubic-bezier(.3,0,.2,1) backwards;filter:saturate(.8)}.rock:before{content:"";position:absolute;left:30%;top:0;width:100%;height:80%;background:radial-gradient(closest-side,#3d3129,#120c0800)}.rock img,.rock h2{position:relative}@keyframes lamp{from{filter:brightness(0)}}
+.rock h2{font-size:clamp(34px,4.6vw,70px);padding:64px var(--g) 84px;animation:rise 1.6s 1.6s backwards}
+.words{padding:84px var(--g)!important;text-align:center;max-width:820px;margin:0 auto!important}.words p{font:300 25px/1.45 'Cormorant Garamond',serif;text-wrap:balance}.words p+p{margin-top:30px}
+.duo{display:grid;gap:2px}.duo img{aspect-ratio:4/5;height:auto}
+@media(min-width:860px){.rock{height:calc(100svh - var(--hd));min-height:600px;display:grid;grid-template-columns:auto 1fr;align-items:center}.rock img{width:auto;height:calc(100svh - var(--hd) - 40px);min-height:560px;align-self:start}.rock h2{padding:0 5vw}.words{padding:130px 0!important}.words p{font-size:30px}.duo{grid-template-columns:1fr 1fr}.duo img{aspect-ratio:1}}
+@media(prefers-reduced-motion:reduce){.rock img,.rock h2{animation:none}}
+@media(min-width:860px){.rock:before{left:-12%;width:80%;height:130%;top:-15%}}
+
+.rock{background:#fff;color:var(--ink)}.rock:before{display:none}.rock img{filter:none;animation:glide 2s cubic-bezier(.16,.84,.3,1) backwards}@keyframes glide{from{opacity:0;transform:translateX(-7%)}}.rock>div{text-align:center;padding:54px var(--g) 110px}.rock h2{padding:0;animation:none}.rock .ln{margin-top:26px}
+body[data-view=about] .rock{padding-top:14px!important}body[data-view=about] .rock>div{padding-bottom:10px}
+.hero{padding-bottom:84px}
+#looks{display:grid;grid-template-columns:1fr 1fr;gap:0 2px}.look{display:block;text-align:center;padding-bottom:56px}.look:first-child{grid-column:1/-1}.look .im{display:block;aspect-ratio:4/5;overflow:hidden}.look:first-child .im{aspect-ratio:3/4}.look img{transition:transform 2s cubic-bezier(.16,.84,.3,1)}.look:hover img{transform:scale(1.03)}.look .n{display:block;font:400 13px/1.5 Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:20px;padding:0 10px;text-wrap:balance}.look .pr{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.more{background:#fff;color:var(--ink);padding:6px 0 100px}
+.sr{display:inline-block;margin-top:8px;padding:8px 0;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.inroom{padding:0!important;background:#f5f3ef;text-align:center}.inroom .fr{position:relative;aspect-ratio:1;overflow:hidden}.fr img{position:absolute;inset:0}.fr img:first-child{opacity:.22;filter:grayscale(1)}.fr img:nth-child(2){clip-path:inset(13% 27% 4% 27% round 30px)}.fr i{position:absolute;inset:13% 27% 4% 27%;border:5px solid #141414;border-radius:32px}.inroom .tx{padding:56px var(--g) 84px}.inroom p{max-width:27em;margin:18px auto 30px}
+#see{flex:1 0 100%;min-height:54px;border:1px solid var(--ink);text-align:center}.acts{gap:8px 28px}
+.visit,.visit .btn{background:#fff;color:var(--ink)}.visit .links a{color:var(--soft)}body[data-view=home] .visit{margin-top:40px}
+.story img,.ig .g img{filter:none}
+@media(min-width:860px){.rock>div{padding:0 5vw}body[data-view=about] .rock>div{padding:0 5vw}.rock{margin-bottom:120px!important}body[data-view=about] .rock{margin-bottom:0!important}
+#looks{grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:0 2px}.look:first-child{grid-column:1;grid-row:1/3}.look:first-child .im{aspect-ratio:auto;height:calc(100% - 78px)}.look{height:100%;padding-bottom:40px}.look .im{aspect-ratio:1.18}
+.more{padding:30px 0 130px}.inroom{display:grid;grid-template-columns:1fr 1fr;align-items:center}.inroom .fr{aspect-ratio:1;max-height:88vh;width:100%}.fr img:nth-child(2){clip-path:inset(10% 31% 4% 31% round 34px)}.fr i{inset:10% 31% 4% 31%;border-radius:36px}header nav{gap:clamp(16px,2.6vw,44px)}}
+.fr img:nth-child(2){filter:sepia(.28) saturate(.85)}.inroom p{text-wrap:balance}@media(min-width:860px){.visit .links{gap:44px}}
+</style></head><body>
+<header>
+  <button class="mb" id="mo" aria-haspopup="dialog" aria-label="Menu"><i></i><span>Menu</span></button>
+  <a href="#home" class="name" aria-label="Sticks + Stones">STICKS<i class="plus"></i><b>STONES</b></a>
+  <nav aria-label="Main"><a href="#available">The Collection</a><a href="#stone">Know Your Stone</a><a href="#see">See It In Your Room</a><a href="#about">Our Story</a><a href="#designers">Beyond the Collection</a><a href="#list">The Private List</a></nav>
+</header>
+<main id="top">
+<div class="hero" data-v="home">
+  <svg viewBox="0 0 1080 1920" role="img" aria-label="Sticks + Stones Miami"><image href="slab.png" x="-1" y="-60" width="1082" height="1445" style="filter:drop-shadow(0 44px 40px rgba(60,45,40,.36))"/><text x="551.2" y="1560" font-size="112" font-weight="300" letter-spacing="22.4" text-anchor="middle" font-family="'Cormorant Garamond'" >STICKS</text><path d="M523 1610H557M540 1593V1627" stroke="#141414" stroke-width="4"/><text x="551.2" y="1728" font-size="112" font-weight="600" letter-spacing="22.4" text-anchor="middle" font-family="'Cormorant Garamond'" >STONES</text><text x="553.0" y="1830" font-size="27" font-weight="300" letter-spacing="26" text-anchor="middle"  font-family="Jost">MIAMI</text></svg>
+  <div class="dk"><img src="slab.png" alt="Fior di Pesco marble"><div class="lock"><span>STICKS</span><i class="plus"></i><span class="b">STONES</span></div></div>
+
+  <p>Vintage stone tables and rare finds, chosen one at a time in South Florida.</p>
+  <a class="ln" href="#available">Discover the collection</a>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<section class="rock" data-v="home"><img src="p05-cut.webp" alt="Rough stone console"><div><h2>We find them.<br>You live<br>with them.</h2><a class="ln" href="#about">Our story</a></div></section>
+
+<div id="looks" data-v="home"></div>
+<p class="more" data-v="home"><a class="ln" href="#available">The full collection</a></p>
+
+<section id="available" data-v="available"><div class="wrap"><h2>The collection</h2></div>
+  <div class="filt" id="filt" aria-label="Show"></div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="inroom" data-v="home available"><div class="fr" aria-hidden="true"><img src="p25.jpg" alt=""><img src="p25.jpg" alt=""><i></i></div><div class="tx"><h2>See it in<br>your room</h2><p>Open your camera, point it at the spot and watch the piece appear. You can also use a photo of your room.</p><a class="btn" href="#see">Try it in my room</a></div></section>
+
+<section class="stone" id="stone" data-v="stone">
+  <div class="view" id="view"></div>
+  <div class="kt"><h2>Know your stone</h2><p>Some of the stones that have passed through our hands.</p><div class="names" id="names"></div><p class="note" id="note" aria-live="polite"></p><button class="findme" id="fm"></button></div>
+</section>
+
+<section class="rock" id="about" data-v="about"><img src="p05-cut.webp" alt="Rough stone console"><div><h2>We find them.<br>You live<br>with them.</h2></div></section>
+<section class="words rv" data-v="about">
+    <p>Every piece here was found by us. We look for stone with real character and shapes that still turn heads decades later.</p>
+    <p>Our travertine is restored and sealed when it needs to be, so it arrives ready for the next dinner. Then we wait for the right home.</p>
+    <p>Come meet a piece in person before you decide. We think you should.</p>
+</section>
+<div class="duo" data-v="about"><img src="p83.jpg" alt="Black lounge by candlelight"><img src="p82.jpg" alt="Stone console in afternoon light"></div>
+
+<section class="story rv" data-v="home about">
+  <div class="ph"><img src="p19.jpg" alt="Apothecary cabinet"></div>
+  <div class="tx"><h2>Sixty eight compartments and a past</h2>
+    <p class="drop">A little piece of history with a story to tell.</p>
+    <p>This apothecary cabinet dates to the late 1800s and traces back to I.A. Hall &amp; Co. of Paterson, New Jersey, once known as the Silk City. The original building still stands today as a protected landmark.</p>
+    <button class="btn" id="cab">See the cabinet</button></div>
+</section>
+
+<section id="homes" data-v="available"><div class="wrap"><h2>Already home</h2><div class="homes" id="hg"></div></div></section>
+
+<section class="des" id="designers" data-v="designers"><div class="wrap">
+  <div><h2>Beyond the Collection</h2>
+  <div class="svc" id="svc">
+  <button data-k="designer" aria-pressed="true"><b>Interior designers</b><span>Tell us about your project and the pieces you have in mind. We are happy to help you find the right fit.</span></button>
+  <button data-k="consulting" aria-pressed="false"><b>Design consulting</b><span>Not sure what your room needs? We help you choose the piece, the size and the stone.</span></button>
+  <button data-k="sourcing" aria-pressed="false"><b>Looking for something particular?</b><span>Tell us what it is. We will see if we can source it for you.</span></button>
+  </div></div>
+  <form class="fm" id="help" data-kind="designer" novalidate><h3 id="helph">Tell us about the project</h3>
+    <label class="f" data-for="sourcing">What are you looking for?<textarea name="Looking for" id="want" rows="2"></textarea></label>
+    <label class="f" data-for="consulting">Tell us about your room<textarea name="The room" rows="2"></textarea></label>
+    <div class="two"><label class="f">Your name<input name="name" autocomplete="name"></label><label class="f" data-for="designer">Studio<input name="Studio" autocomplete="organization"></label>
+    <label class="f">Mobile<input name="phone" type="tel" autocomplete="tel"></label><label class="f">Email<input name="email" type="email" autocomplete="email"></label></div>
+    <fieldset data-for="designer"><legend>Looking for</legend><div class="chips"><label><input type="checkbox" name="Looking for" value="Dining table"><span>Dining table</span></label><label><input type="checkbox" name="Looking for" value="Coffee table"><span>Coffee table</span></label><label><input type="checkbox" name="Looking for" value="Console"><span>Console</span></label><label><input type="checkbox" name="Looking for" value="Seating"><span>Seating</span></label><label><input type="checkbox" name="Looking for" value="Lighting"><span>Lighting</span></label></div></fieldset>
+    <div class="two sm"><label class="f" data-for="designer sourcing">Largest size<input name="Size"></label><label class="f">Budget<input name="Budget"></label>
+    <label class="f" data-for="designer sourcing">Needed by<input name="Needed by"></label><label class="f" data-for="designer">Mood board link<input name="Mood board" type="url" inputmode="url"></label></div>
+    <label class="f" data-for="designer">The room<textarea name="The room" rows="2"></textarea></label>
+    <label class="f" id="phL">Add a photo<input type="file" id="ph" accept="image/*"></label>
+    <input class="hp" name="company2" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" role="alert"></div><button class="btn">Send it to us</button></form>
+</div></section>
+
+<section class="ig" data-v="home"><h2>On Instagram</h2><a class="h" href="https://www.instagram.com/sticksandstones.miami/" target="_blank" rel="noopener">@sticksandstones.miami</a><div class="g" id="ig"></div></section>
+
+<section class="list" id="list" data-v="list">
+  <div class="wrap"><h2>The private list</h2><p class="in">New finds, by text, before anyone else sees them.</p></div>
+  <form class="fm" data-kind="list" novalidate>
+    <label class="f">Your name<input name="name" autocomplete="name"></label>
+    <label class="f">Mobile number<input name="phone" type="tel" autocomplete="tel"></label>
+    <label class="f">Email<input name="email" type="email" autocomplete="email"></label>
+    <label class="ok"><input type="checkbox" name="texts" value="Yes"><span>Yes, text me first. Message and data rates may apply. Reply STOP to opt out. Consent is not required to buy.</span></label>
+    <input class="hp" name="company2" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" role="alert"></div><button class="btn">Put me on the list</button></form>
+</section>
+
+<div class="visit" id="visit">
+  <div class="lock"><span>STICKS</span><i class="plus"></i><span class="b">STONES</span></div>
+  <div class="d">Private viewings by appointment, with local delivery in South Florida.</div>
+  <a class="btn" data-dm href="https://ig.me/m/sticksandstones.miami" target="_blank" rel="noopener">Message us</a>
+  <div class="links"><a href="mailto:sticksandstones.miami@gmail.com">sticksandstones.miami@gmail.com</a><a href="https://www.instagram.com/sticksandstones.miami/" target="_blank" rel="noopener">@sticksandstones.miami</a></div>
+</div>
+</main>
+<a class="tu wait" id="txt" hidden><span>Text us<b></b></span></a>
+<dialog id="menu" aria-label="Menu"><picture><source media="(min-width:860px)" srcset="noir-w.jpg"><img src="noir.jpg" alt=""></picture><button class="mb mx" id="mx" aria-label="Close"><i></i></button><a href="#home" class="name" aria-label="Sticks + Stones, home">STICKS<i class="plus"></i><b>STONES</b></a>
+ <nav class="ml" aria-label="Pages"><a href="#available">The Collection</a><a href="#stone">Know Your Stone</a><a href="#see">See It In Your Room</a><a href="#about">Our Story</a><a href="#designers">Beyond the Collection</a><a href="#list">The Private List</a></nav>
+ <div class="mf"><a href="https://www.instagram.com/sticksandstones.miami/" target="_blank" rel="noopener">Instagram</a><a href="mailto:sticksandstones.miami@gmail.com">Email</a></div></dialog>
+<dialog id="dlg" aria-labelledby="dn"><button class="x" id="dx">Close</button><div class="ph"><img id="di" alt=""></div><div class="tx"><h3 id="dn"></h3><dl id="dd"></dl>
+  <div class="ask"><button class="btn" id="ask"></button><p class="note2" id="hn"></p></div>
+  <div class="acts"><button id="see">See it in your room</button><a id="dsms">Text us about it</a></div>
+  <form class="fm" id="pform" data-kind="piece" novalidate hidden>
+    <label class="f">Your name<input name="name" autocomplete="name"></label><label class="f">Mobile number<input name="phone" type="tel" autocomplete="tel"></label><label class="f">Email<input name="email" type="email" autocomplete="email"></label><label class="f">When would you like to see it?<input name="When"></label>
+    <input class="hp" name="company2" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" role="alert"></div><button class="btn">Send my request</button></form>
+  <div class="fit" id="fit" hidden><h4>Will it fit?</h4><svg id="fs" role="img" aria-label="The piece drawn to scale in your room"></svg><label>Wide<input type="range" id="rw" min="7" max="24" step=".5"><output id="ow"></output></label><label>Long<input type="range" id="rl" min="7" max="24" step=".5"><output id="ol"></output></label><p class="v" id="fv" aria-live="polite"></p></div>
+</div></dialog>
+<dialog id="room" aria-labelledby="rh"><button class="x" id="rx">Close</button>
+  <div class="start" id="rs"><h3 id="rh">See it in your room</h3><p>Point your camera at the spot and watch the piece appear. Nothing is sent to us.</p><button class="btn" id="cam">Open my camera</button><label class="up">Use a photo instead<input type="file" id="rf" accept="image/*"></label><p class="err" id="re" role="alert"></p></div>
+  <div class="stage" id="rg" hidden><div class="cv"><video id="vid" playsinline muted hidden></video><canvas id="rc" tabindex="0" aria-label="Your room with the piece in it. Drag to move. Arrow keys also move it."></canvas></div>
+   <div class="ctl"><div class="picks" id="rp"></div><div class="sl2"><label>Size<input type="range" id="rz" min="5" max="130" step=".2"></label><label>Light<input type="range" id="rb" min="-55" max="35" value="0"></label></div>
+   <p>Drag to place it. The size here is by eye.</p><div class="ab"><button id="rfl">Flip</button><button id="rn">Start over</button><button class="btn" id="snap" hidden>Take the picture</button><button class="btn" id="rv">Save or share</button></div></div></div>
+</dialog>
 <script>
-{
-const LOGO = '<div class="logo"><div class="w"><span class="s1">STICKS</span><span class="p">+</span><span class="s2">STONES</span></div><div class="c">MIAMI</div></div>';
+const API='',PHONE='7867103010',MAIL='sticksandstones.miami@gmail.com';
+let P=[{"id": "willow-bat-chairs", "name": "Willow Bat Slat Lounge Chairs", "type": "Seating", "era": "1980s, England", "details": "A pair", "size": "27\" W × 32\" D × 32\" H", "price": "$2,400 the pair", "status": "Available", "photo": "p31.jpg"}, {"id": "oval-travertine-table", "name": "Oval Travertine Dining Table", "type": "Tables", "era": "Beveled edge", "details": "Restored and sealed", "size": "70\" L × 39.5\" W × 29\" H", "price": "$2,650", "status": "Available", "photo": "p25.jpg", "cut": "p25-cut.webp", "fit": "70x39.5 oval"}, {"id": "tansu-step-chest", "name": "Tansu Step Chest", "type": "Storage", "era": "Antique, Japan", "details": "Brass hardware", "size": "59\" L × 53\" H × 14⅝\" D", "price": "$850", "status": "Available", "photo": "p13.jpg", "cut": "p13-cut.webp", "fit": "59x14.6 wall"}, {"id": "apothecary-cabinet", "name": "Apothecary Cabinet", "type": "Storage", "era": "Late 1800s, New Jersey", "details": "Over 68 numbered compartments, from I.A. Hall & Co. of Paterson", "size": "68\" H × 45.5\" W × 13\" D", "price": "$2,900", "status": "Available", "photo": "p19.jpg", "fit": "45.5x13 wall"}, {"id": "space-age-lamps", "name": "Space Age Table Lamps", "type": "Lighting", "era": "Vintage, Italy", "details": "Glass and chrome, a pair", "size": "19\" H × 16\" D", "price": "$1,250 the pair", "status": "Available", "photo": "p17.jpg"}, {"id": "solid-travertine-table", "name": "Solid Travertine Dining Table", "type": "Tables", "era": "Seats eight", "details": "Refinished and sealed", "size": "", "price": "", "status": "Available", "photo": "p48.jpg"}, {"id": "walnut-travertine-console", "name": "Walnut Travertine Console", "type": "Tables", "era": "Vintage", "details": "Walnut travertine", "size": "56\" W × 22\" D", "price": "$800", "status": "Available", "photo": "p22.jpg", "fit": "56x22 wall"}, {"id": "travertine-sideboard", "name": "Travertine Sideboard", "type": "Storage", "era": "1980s", "details": "Stone International, with refurbished pale oak doors", "size": "", "price": "", "status": "Available", "photo": "p40.jpg", "cut": "p40-cut.webp"}, {"id": "danish-lounge-chairs", "name": "Danish Bentwood Lounge Chairs", "type": "Seating", "era": "1970s", "details": "Original leather, a pair", "size": "", "price": "$720 the pair", "status": "Available", "photo": "p06.jpg"}, {"id": "wicker-floor-lamp", "name": "Sculptural Floor Lamp", "type": "Lighting", "era": "1960s", "details": "Wicker and resin", "size": "71\" H × 25\" W × 12\" D", "price": "$970", "status": "Available", "photo": "p18.jpg", "cut": "p18-cut.webp"}];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),img=(p,a)=>`<img src="${esc(p)}" alt="${esc(a)}" loading="lazy">`;
+const S=[['p01','Rosso Levanto','Oxblood and deep green, crossed with white. Quarried in Liguria, on the Italian coast.'],['p15','Fior di Pesco','Its name means peach blossom. A Tuscan marble, all blush, plum and gray.'],['p12','Rosa Portugal','Soft pink with warm veins, from the Alentejo region of Portugal.'],['p24','Verde Guatemala','Green so deep it reads as black at night. Despite the name, it comes from India.'],['p34','Onyx','Banded and translucent. Put a light behind it and it glows.']];
+const H=[['p43','Fluted travertine table'],['p37','LC1 armchairs by Cassina'],['p24','Verde Guatemala table'],['p38','Coquina stone console'],['p27','Pencil reed side tables'],['p00','Shell lamp'],['p30','Travertine and glass table'],['p02','Set of six leather chairs']];
+const hd=document.querySelector('header'),hs=()=>{hd.classList.toggle('over',view==='home'&&scrollY<(innerWidth<860?innerHeight*.62:500));document.getElementById('txt').classList.toggle('wait',view==='home'&&scrollY<160)};let view='home';addEventListener('scroll',hs,{passive:true});
+let ft='All',now=null;
+const lite=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('lit',x.isIntersecting)),{rootMargin:'-32% 0px -32% 0px'});
 
-const chapters = {
-  stone:{rn:'I', title:'Stone', line:'Travertine, marble, onyx and coquina. Vintage tables sourced across South Florida, restored and sealed.', bg:'p15'},
-  light:{rn:'II', title:'Light', line:'Sculptural lamps chosen for the glow as much as the form.', bg:'p18'},
-  form:{rn:'III', title:'Form', line:'Seating and storage with a story: design classics, rare craft and pieces over a century old.', bg:'p19'}
-};
-
-// From her Instagram captions. status: sold / available / null (not marked in the post)
-const pieces = [
- ['stone','p43','Fluted oval travertine dining table','1970s · Seats eight','85" L × 43" W × 28" H','$4,200','sold'],
- ['stone','p03','Round travertine dining table','Chunky profile · Restored and sealed','60" diameter','$3,900',null],
- ['stone','p25','Oval travertine dining table','Beveled edge · Restored and sealed','70" L × 39.5" W × 29" H','$2,650','available'],
- ['stone','p36','Travertine dining table','Veining through top and base · Restored and sealed','80" × 40" × 29" H','$2,900','sold'],
- ['stone','p48','Solid travertine dining table','Seats eight · Refinished and sealed','','','available'],
- ['stone','p21','Rose Aurora marble dining table','Rare vintage oval in Rose Aurora marble','72" L × 46" W × 29" H','$3,000','sold'],
- ['stone','p24','Verde Guatemala marble dining table','Deep green marble with white veining','','$2,800','sold'],
- ['stone','p12','Rosa Portugal marble dining table','Vintage pink marble','','','sold'],
- ['stone','p34','Onyx and gold leaf dining table','1970s · Designed by Jean Charles','71" × 42.5" × 30"','','sold'],
- ['stone','p15','Fior di Pesco marble coffee table','Vintage','','','sold'],
- ['stone','p01','Rosso Levanto marble coffee table','Vintage','55" × 25.5" × 16"','$1,650','sold'],
- ['stone','p30','Travertine and smoked glass coffee table','Sculpted travertine bases','42" L × 26" W × 15" H','','sold'],
- ['stone','p45','Triangular nesting coffee tables','Granite · Circa 1980','55" W × 39.5" D · 16" and 12" H','',null],
- ['stone','p38','Coquina stone console','1980s · Coral stone','70" W × 15" D × 29" H','','sold'],
- ['stone','p05','Mactan stone waterfall console','Vintage','','','sold'],
- ['stone','p22','Walnut travertine console','','56" W × 22" D','$800','available'],
- ['stone','p40','Travertine sideboard','1980s · Stone International · Refurbished pale oak doors','','','available'],
- ['light','p00','Sculptural shell lamp','Handmade · Circa 1980s','','','sold'],
- ['light','p07','Murano glass floor lamp','Hand forged iron stem','','','sold'],
- ['light','p10','Palm frond table lamp','Michael Taylor · Iron on a travertine base · Circa 1985','28.5" H','$250',null],
- ['light','p17','Italian space age table lamps, pair','Glass and chrome','19" H × 16" D','$1,180 the pair',null],
- ['light','p18','Sculptural floor lamp','1960s · Wicker and resin','71" H × 25" W × 12" D','$970',null],
- ['form','p37','Le Corbusier LC1 armchairs, pair','Authentic, by Cassina','25.6" H × 23.6" W × 25.5" D','$3,500','sold'],
- ['form','p02','Willy Rizzo style dining chairs, set of six','Dark brown leather with burgundy undertones','','','sold'],
- ['form','p31','Willow bat slat lounge chairs, pair','1980s · English','27" W × 32" D × 32" H','$2,400 the pair','available'],
- ['form','p06','Danish bentwood lounge chairs, pair','1970s · Original leather','','$720 the pair','available'],
- ['form','p23','Rattan and leather armchair','Attributed to Antonio Budji Layug','40" H · 17" seat height','',null],
- ['form','p27','Pencil reed side tables, pair','1970s · In the manner of Gabriella Crespi','24" D × 20" H','','sold'],
- ['form','p13','Japanese tansu step chest','Antique · Brass hardware · Every drawer pulls smoothly','59" L × 53" H × 14⅝" D','$850',null],
- ['form','p19','Apothecary cabinet','Late 1800s · 68 numbered compartments behind wooden doors','68" H × 45.5" W × 13" D','$2,300',null]
-];
-
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const show = document.getElementById('show');
-const slides = [];
-
-function add(html, cls, dur){
-  const d = document.createElement('section');
-  d.className = 'slide ' + cls;
-  d.innerHTML = html;
-  show.appendChild(d);
-  slides.push({el:d, dur});
-  return d;
+function shop(){
+ const live=P.filter(p=>p.status!=='Sold'),ty=['All',...new Set(live.map(p=>p.type))];if(!ty.includes(ft))ft='All';
+ $('filt').innerHTML=ty.map(x=>`<button data-f="${esc(x)}" aria-pressed="${x===ft}">${esc(x)}</button>`).join('');
+ $('rail').innerHTML=live.filter(p=>ft==='All'||p.type===ft).map(p=>`<button class="pc" data-id="${esc(p.id)}"><span class="im">${img(p.photo,p.name)}</span>${p.status==='On hold'?'<span class="st">On hold</span>':''}<span class="n">${esc(p.name)}</span><span class="m">${esc(p.era)}</span><span class="pr">${esc(p.price||'Price on request')}</span>${p.cut?'<span class="sr" data-see>See it in your room</span>':''}</button>`).join('')||'<p>New pieces are on their way.</p>';
+ $('rail').className='rail'+($('rail').children.length%3===1&&$('rail').children.length>6?' w':'');if(matchMedia('(hover:none)').matches)[...$('rail').children].forEach(x=>lite.observe(x));
+ $('looks').innerHTML=['space-age-lamps','walnut-travertine-console','willow-bat-chairs'].map(i=>live.find(p=>p.id===i)).filter(Boolean).map(p=>`<button class="look" data-id="${esc(p.id)}"><span class="im">${img(p.photo,p.name)}</span><span class="n">${esc(p.name)}</span><span class="pr">${esc(p.price||'Price on request')}</span></button>`).join('');
+ const sold=P.filter(p=>p.status==='Sold').map(p=>[p.photo,p.name]);
+ $('hg').innerHTML=sold.concat(H.map(h=>[h[0]+'.jpg',h[1]])).slice(0,8).map(h=>`<figure><div class="im">${img(h[0],h[1])}</div><figcaption>${esc(h[1])}</figcaption></figure>`).join('');
+ $('cab').hidden=!P.some(p=>p.id==='apothecary-cabinet'&&p.status!=='Sold');
 }
+$('filt').onclick=e=>{if(e.target.dataset.f){ft=e.target.dataset.f;shop();$('rail').scrollLeft=0}};
+$('rail').onclick=e=>{const b=e.target.closest('[data-id]');if(b)e.target.closest('[data-see]')?inRoom(P.find(p=>p.id===b.dataset.id)):show(b.dataset.id)};$('looks').onclick=e=>{const b=e.target.closest('[data-id]');if(b)show(b.dataset.id)};$('cab').onclick=()=>show('apothecary-cabinet');
+$('view').innerHTML=S.map(s=>img(s[0]+'.jpg',s[1])).join('');$('names').innerHTML=S.map(s=>`<button>${s[1]}</button>`).join('');
+const nb=[...$('names').children],vi=[...$('view').children];let cur=0;
+const stone=k=>{cur=k;nb.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));vi.forEach((v,i)=>v.classList.toggle('on',i===k));$('note').textContent=S[k][2];$('fm').textContent='Ask about '+S[k][1]};
+nb.forEach((b,i)=>{b.onclick=()=>stone(i);b.onmouseenter=()=>matchMedia('(hover:hover)').matches&&stone(i)});stone(0);
+$('fm').onclick=()=>{go('designers');svc('sourcing');$('want').value='A piece in '+S[cur][1];$('help').scrollIntoView()};
+$('ig').innerHTML=['p05','p83','p84','p37','p82','p15'].map(x=>`<a href="https://www.instagram.com/sticksandstones.miami/" target="_blank" rel="noopener" aria-label="Sticks + Stones on Instagram">${img(x+'.jpg','')}</a>`).join('');
+if(PHONE){const a=document.querySelector('[data-dm]');a.textContent='Text us';a.href='sms:+1'+PHONE;a.removeAttribute('target')}
 
-// Cover
-add(`<div class="in">${LOGO}<div class="rule"></div><div class="tag">Curated vintage furniture</div><div class="sub" style="margin-top:2vh">Specializing in vintage stone tables</div></div>`, 'full cover', 7000);
+const HT={designer:'Tell us about the project',consulting:'Let’s talk about your room',sourcing:'What do you have in mind?'};
+function svc(k){const f=$('help');f.dataset.kind=k;f.hidden=false;if(f.nextElementSibling)f.nextElementSibling.remove();$('helph').textContent=HT[k];f.querySelector('.err').textContent='';
+ document.querySelectorAll('#svc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ f.querySelectorAll('[data-for]').forEach(x=>{const on=x.dataset.for.split(' ').includes(k);x.hidden=!on;x.querySelectorAll('input,textarea').forEach(i=>i.disabled=!on)})}
+$('svc').onclick=e=>{const b=e.target.closest('button');if(b){svc(b.dataset.k);if(innerWidth<860)$('help').scrollIntoView()}};
+$('phL').hidden=!API;svc('designer');
 
-let last = null, n = 0, side = 0;
-for (const [ch, img, name, meta, dims, price, status] of pieces) {
-  if (ch !== last) {
-    const c = chapters[ch];
-    add(`<div class="bg"><img src="${img === c.bg ? c.bg : c.bg}.jpg" alt=""></div><div class="in light"><div class="rn">${c.rn}</div><div class="ct">${esc(c.title)}</div><div class="cs">${esc(c.line)}</div></div>`, 'full', 5500);
-    last = ch;
-  }
-  n++;
-  const st = status ? `<span class="status ${status}">${status === 'sold' ? 'Sold' : 'Available'}</span>` : '';
-  const pr = price && status !== 'sold' ? `<span class="price">${esc(price)}</span>` : '';
-  const s = add(`
-    <div class="ph"><img src="${img}.jpg" alt="${esc(name)}"></div>
-    <div class="pl">
-      <div class="top"><span class="num">No. ${String(n).padStart(2,'0')}</span>${LOGO}</div>
-      <div class="card">
-        <div class="chap">${esc(chapters[ch].title)}</div>
-        <div class="name">${esc(name)}</div>
-        ${meta ? `<div class="meta">${esc(meta)}</div>` : ''}
-        ${dims ? `<div class="dims">${esc(dims)}</div>` : ''}
-        ${(st || pr) ? `<div class="rule"></div><div class="tags">${st}${pr}</div>` : ''}
-      </div>
-      <div class="foot"><span>@sticksandstones.miami</span><span>View by appointment</span></div>
-    </div>`, side++ % 2 ? 'right' : 'left', 7500);
-  const im = s.querySelector('.ph img'), ph = s.querySelector('.ph');
-  const size = () => {
-    if (!im.naturalWidth) return;
-    const ar = im.naturalWidth / im.naturalHeight;
-    ph.style.width = `min(${(ar * 100).toFixed(2)}vh, 58vw)`;
-  };
-  im.complete ? size() : im.addEventListener('load', size);
-}
+function show(id){const p=now=P.find(x=>x.id===id);if(!p)return;
+ $('di').src=p.photo;$('di').alt=p.name;$('dn').textContent=p.name;
+ $('dd').innerHTML=[['About',p.era],['Details',p.details],['Size',p.size],['Price',p.price||'On request']].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('');
+ const h=p.status==='On hold';$('ask').textContent=h?'Put me next in line':'Request this piece';$('hn').textContent=h?'Someone is considering it right now.':API?'We will hold it for you for 48 hours.':'';
+ document.querySelector('.ask').hidden=false;const f=$('pform');f.hidden=true;if(f.nextElementSibling.className==='fmdone')f.nextElementSibling.remove();
+ $('see').hidden=!p.cut;$('dsms').hidden=!PHONE;$('dsms').href='sms:+1'+PHONE+'?&body='+encodeURIComponent('Hi, I would love to know more about the '+p.name+'.');
+ const m=/^([\d.]+)x([\d.]+) ?(\w*)/.exec(p.fit||'');$('fit').hidden=!m;if(m){F={w:+m[1],d:+m[2],k:m[3]};$('rw').value=F.k==='wall'?10:11;$('rl').value=F.k==='wall'?10:13;plan()}
+ $('dlg').showModal();$('dlg').scrollTop=0;document.querySelector('dialog .tx').scrollTop=0}
+$('ask').onclick=()=>{document.querySelector('.ask').hidden=true;$('pform').hidden=false;$('pform').elements.name.focus()};
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+let F={};
+function plan(){const A=+$('rw').value*12,B=+$('rl').value*12,wall=F.k==='wall',pw=F.w,pd=F.d;
+ $('ow').value=$('rw').value+' ft';$('ol').value=$('rl').value+' ft';
+ let x,y,w,h;if(wall){w=pw;h=pd;x=(A-w)/2;y=0}else{const turn=(A>=B)===(pw>=pd);w=turn?pw:pd;h=turn?pd:pw;x=(A-w)/2;y=(B-h)/2}
+ const sx=Math.round(x),sy=Math.round(wall?B-h:y),fs=Math.max(A,B)/20;
+ $('fs').setAttribute('viewBox',`-6 -6 ${A+12} ${B+12}`);
+ const sh=F.k==='oval'?`<ellipse cx="${A/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+ $('fs').innerHTML=`<rect x="0" y="0" width="${A}" height="${B}" fill="#f3f3f1" stroke="#141414" stroke-width="2"/><g fill="#141414">${sh}</g><g font-family="Jost" font-size="${fs}" fill="#5c5c5a" text-anchor="middle"><text x="${x/2}" y="${y+h/2+fs*(wall?1:.35)}">${sx}"</text><text x="${A/2}" y="${wall?h+(B-h)/2:y+h+y/2+fs*.35}">${sy}"</text></g>`;
+ const c=wall?sy:Math.min(sx,sy);$('fv').textContent=sx<0||sy<0?'It is larger than this room.':wall?(c>=36?'Yes. '+c+' inches of floor in front of it.':'It fits, with '+c+' inches in front of it.'):c>=36?'Yes. Room to pull out every chair.':c>=24?'It fits, with '+c+' inches on the tightest side.':'Tight. Only '+c+' inches on one side.'}
+$('rw').oninput=$('rl').oninput=plan;
 
-// Close
-add(`<div class="in"><div>${LOGO}<div class="lines">Curated vintage furniture<br>View by appointment · Local delivery<br>South Florida</div><div class="handle">@sticksandstones.miami</div></div><div class="qr"><div id="qrc"></div><span>Follow the collection</span></div></div>`, 'full close', 9000);
+document.querySelectorAll('form.fm').forEach(f=>f.onsubmit=async e=>{e.preventDefault();
+ const fd=new FormData(f),g=k=>(fd.get(k)||'').trim(),name=g('name'),phone=g('phone'),email=g('email'),n=phone.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''),er=f.querySelector('.err'),kind=f.dataset.kind,texts=!!fd.get('texts');
+ const m=!name?'Please add your name.':!n&&!email?'Please add a mobile number or an email.':n&&n.length!==10?'Please check the mobile number.':email&&!/^\S+@\S+\.\S+$/.test(email)?'Please check the email address.':texts&&!n?'Please add a mobile number so we can text you.':'';
+ er.textContent=m;if(m)return;
+ const x={};for(const [k,v] of fd)if(!['name','phone','email','texts','company2'].includes(k)&&v.trim())x[k]=x[k]?x[k]+', '+v:v.trim();
+ const message=Object.entries(x).map(([k,v])=>k+': '+v).join('\n'),fin=(h,p)=>{f.hidden=true;const d=document.createElement('div');d.className='fmdone';d.tabIndex=-1;d.innerHTML=`<h3>${h}</h3><p>${p}</p>`;f.after(d);d.focus({preventScroll:true});d.scrollIntoView({block:'center'})};
+ if(!API){const t={piece:'Request: '+(now?now.name:''),designer:'Designer project',consulting:'Design consulting',sourcing:'Looking for a piece',list:'Private list'}[kind];location.href=`mailto:${MAIL}?subject=${encodeURIComponent(t)}&body=${encodeURIComponent([name,phone,email,message,texts?'Yes to texts':''].filter(Boolean).join('\n'))}`;return fin('One last step',`Press send on the email we just opened. If nothing opened, write to <a href="mailto:${MAIL}">${MAIL}</a>.`)}
+ const b=f.querySelector('.btn'),bt=b.textContent;b.disabled=true;b.textContent='Sending…';
+ try{const pic=f.id==='help'&&$('ph').files[0];const photo=pic?shrink(await pic2img(pic),1400).toDataURL('image/jpeg',.8).split(',')[1]:'';const r=await(await fetch(API,{method:'POST',body:JSON.stringify({kind,piece:kind==='piece'?now.id:'',name,phone,email,texts,message,photo,company2:g('company2')})})).json();if(!r.ok)throw 0;
+  if(kind==='piece'){if(r.status){now.status=r.status;shop()}r.held?fin('It is on hold for you','We will be in touch to set up your viewing.'):r.status==='Sold'?fin('It just found a home','We have your details and will be in touch.'):fin('We have your request','We will be in touch.');f.reset()}
+  else if(kind==='list')fin('You are on the list','You will see it first.');else{f.reset();fin(kind==='sourcing'?'Thank you':'Thank you',kind==='sourcing'?'We will see what we can source and be in touch.':'We will be in touch.')}}
+ catch(_){er.textContent='That did not go through. Please try again, or email '+MAIL+'.'}b.disabled=false;b.textContent=bt});
 
-try {
-  new QRCode(document.getElementById('qrc'), {text:'https://www.instagram.com/sticksandstones.miami/', width:280, height:280, colorDark:'#1F1C1A', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
-} catch (e) { document.querySelector('.qr').style.display = 'none'; }
+function pic2img(f){return new Promise((y,n)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>y(i);i.onerror=n;i.src=u})}
+function shrink(i,max){const k=Math.min(1,max/Math.max(i.naturalWidth||i.width,i.naturalHeight||i.height)),c=document.createElement('canvas');c.width=Math.round((i.naturalWidth||i.width)*k);c.height=Math.round((i.naturalHeight||i.height)*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c}
+const tmp=document.createElement('canvas'),rc=$('rc'),rx=rc.getContext('2d'),cuts={};let bg=null,cut=null,rp=null,o={x:.5,y:.75,w:.5,flip:1},ptr=new Map;
+async function getCut(p){if(cuts[p.id])return cuts[p.id];let src=p.cut;if(src.startsWith('drive:'))src=(await(await fetch(API+'?cut='+encodeURIComponent(p.id))).json()).data;
+ const i=new Image;await new Promise((y,n)=>{i.onload=y;i.onerror=n;i.src=src});const c=shrink(i,1200),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let T=c.height,B=0,L=c.width,Rr=0;
+ const A=(x,y)=>d[(y*c.width+x)*4+3]>90;for(let y=0;y<c.height;y+=2)for(let x=0;x<c.width;x+=2)if(A(x,y)){T=Math.min(T,y);B=Math.max(B,y);L=Math.min(L,x);Rr=Math.max(Rr,x)}
+ const t=document.createElement('canvas');t.width=Rr-L+1;t.height=B-T+1;t.getContext('2d').drawImage(c,-L,-T);let l=t.width,r=0;for(let y=Math.round(B-(B-T)*.07);y<=B;y++)for(let x=L;x<=Rr;x++)if(A(x,y)){l=Math.min(l,x-L);r=Math.max(r,x-L)}
+ return cuts[p.id]={c:t,l:l/t.width,r:r/t.width}}
+function paint(){if(!bg||!cut)return;const W=rc.width,H=rc.height,w=o.w*W,h=w*cut.c.height/cut.c.width,x=o.x*W-w/2,y=o.y*H-h,f=o.flip<0;
+ rx.drawImage(bg,0,0,W,H);const a=f?1-cut.r:cut.l,b=f?1-cut.l:cut.r,cx=x+w*(a+b)/2,rw=w*(b-a)/2*1.1,rh=Math.max(rw*.16,h*.03);
+ rx.save();rx.translate(cx,y+h-rh*.28);rx.scale(1,rh/rw);const g=rx.createRadialGradient(0,0,rw*.45,0,0,rw*1.12);g.addColorStop(0,'rgba(25,18,12,.55)');g.addColorStop(.55,'rgba(25,18,12,.26)');g.addColorStop(1,'rgba(25,18,12,0)');rx.fillStyle=g;rx.beginPath();rx.arc(0,0,rw*1.12,0,7);rx.fill();rx.restore();
+ const t=tmp,v=+$('rb').value;t.width=cut.c.width;t.height=cut.c.height;const q=t.getContext('2d');q.drawImage(cut.c,0,0);if(v){q.globalCompositeOperation='source-atop';q.fillStyle=v<0?`rgba(20,14,8,${-v/100})`:`rgba(255,250,240,${v/100})`;q.fillRect(0,0,t.width,t.height)}
+ rx.save();rx.imageSmoothingQuality='high';rx.translate(x+w/2,y);rx.scale(o.flip,1);rx.drawImage(t,-w/2,0,w,h);rx.restore()}
+async function use(p){rp=p;[...$('rp').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===p.id));try{cut=await getCut(p);if(p===rp)paint()}catch(_){$('re').textContent='That piece did not load. Please try again.'}}
+function picks(){$('rp').innerHTML=P.filter(p=>p.cut&&p.status!=='Sold').map(p=>`<button data-id="${esc(p.id)}" aria-label="${esc(p.name)}">${img(p.photo,'')}</button>`).join('')}
+$('rp').onclick=e=>{const b=e.target.closest('button');if(b)use(P.find(p=>p.id===b.dataset.id))};
+function inRoom(p){if($('dlg').open)$('dlg').close();if($('menu').open)$('menu').close();p=p||P.find(x=>x.cut&&x.status!=='Sold');if(!p)return;picks();$('re').textContent='';$('room').showModal();use(p)}
+$('see').onclick=()=>inRoom(now);
+let cam=null,camId=0;
+function camOff(){camId++;if(cam){cam.getTracks().forEach(x=>x.stop());cam=null}$('snap').hidden=true;$('rv').hidden=false;$('rn').textContent='Start over'}
+function place(){rc.width=bg.videoWidth||bg.width;rc.height=bg.videoHeight||bg.height;const r=cut?cut.c.width/cut.c.height:1.6;o={x:.5,y:.93,w:Math.min(.78,.5*rc.height*r/rc.width),flip:1};$('rz').value=o.w*100;$('rb').value=0;$('rs').hidden=true;$('rg').hidden=false;paint()}
+$('cam').onclick=async()=>{$('re').textContent='';camOff();const id=camId;try{
+  const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+  if(id!==camId||!$('room').open){s.getTracks().forEach(x=>x.stop());return}
+  cam=s;const v=$('vid');v.srcObject=s;await v.play();if(id!==camId)return;bg=v;place();$('snap').hidden=false;$('rv').hidden=true;
+  const tick=()=>{if(id!==camId)return;if(v.videoWidth&&(v.videoWidth!==rc.width||v.videoHeight!==rc.height)){rc.width=v.videoWidth;rc.height=v.videoHeight}paint();requestAnimationFrame(tick)};tick()
+ }catch(_){if(id===camId){camOff();$('re').textContent='We could not open your camera. You can use a photo instead.'}}};
+$('snap').onclick=()=>{const c=document.createElement('canvas');c.width=rc.width;c.height=rc.height;c.getContext('2d').drawImage(bg,0,0,c.width,c.height);bg=c;camOff();paint()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){camOff();$('rg').hidden=true;$('rs').hidden=false}});
+$('room').addEventListener('close',()=>{camOff();bg=null;$('rg').hidden=true;$('rs').hidden=false});
+$('rx').onclick=()=>$('room').close();
+$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;camOff();try{bg=shrink(await pic2img(f),1800)}catch(_){$('re').textContent='That photo did not open. Please try another one.';return}
+ place()};
+$('rn').onclick=()=>{camOff();bg=null;$('rg').hidden=true;$('rs').hidden=false};$('rfl').onclick=()=>{o.flip*=-1;paint()};$('rb').oninput=paint;$('rz').oninput=()=>{o.w=$('rz').value/100;paint()};
+rc.onpointerdown=e=>{rc.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY])};
+rc.onpointermove=e=>{const a=ptr.get(e.pointerId);if(!a)return;const b=rc.getBoundingClientRect(),n=[e.clientX,e.clientY];
+ if(ptr.size===2){const z=[...ptr.entries()].find(v=>v[0]!==e.pointerId)[1],D=q=>Math.hypot(q[0]-z[0],q[1]-z[1]);o.w=Math.max(.05,Math.min(1.3,o.w*D(n)/Math.max(1,D(a))));$('rz').value=o.w*100}
+ const k=ptr.size===2?.5:1;o.x=Math.max(0,Math.min(1,o.x+(n[0]-a[0])/b.width*k));o.y=Math.max(.1,Math.min(1.25,o.y+(n[1]-a[1])/b.height*k));ptr.set(e.pointerId,n);paint()};
+rc.onpointerup=rc.onpointercancel=e=>ptr.delete(e.pointerId);
+rc.onwheel=e=>{e.preventDefault();o.w=Math.max(.05,Math.min(1.3,o.w*(e.deltaY<0?1.04:.96)));$('rz').value=o.w*100;paint()};
+rc.onkeydown=e=>{const d={ArrowLeft:[-.01,0],ArrowRight:[.01,0],ArrowUp:[0,-.01],ArrowDown:[0,.01]}[e.key];if(d){e.preventDefault();o.x+=d[0];o.y+=d[1];paint()}};
+$('rv').onclick=()=>rc.toBlob(async b=>{const f=new File([b],'sticks-and-stones.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(_){}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()},'image/jpeg',.92);
 
-if (location.hash === '#prices') document.body.classList.add('prices');
-addEventListener('hashchange', () => document.body.classList.toggle('prices', location.hash === '#prices'));
-
-// Playback
-let i = 0, playing = true, t = null, start = 0, remain = 0;
-const bar = document.getElementById('bar'), bPlay = document.getElementById('bPlay');
-function go(k){
-  slides[i].el.classList.remove('on');
-  i = (k + slides.length) % slides.length;
-  const s = slides[i].el;
-  s.classList.add('on');
-  s.querySelectorAll('img').forEach(im => { im.style.animation = 'none'; im.offsetWidth; im.style.animation = ''; });
-  const nx = slides[(i + 1) % slides.length].el.querySelector('img'); if (nx && !nx.complete) nx.decode?.().catch(()=>{});
-  schedule(slides[i].dur);
-}
-function schedule(ms){
-  clearTimeout(t); remain = ms; start = performance.now();
-  bar.style.transition = 'none'; bar.style.width = '0';
-  if (!playing) return;
-  requestAnimationFrame(() => { bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%'; });
-  t = setTimeout(() => go(i + 1), ms);
-}
-function toggle(){
-  playing = !playing; bPlay.textContent = playing ? 'Pause' : 'Play';
-  if (playing) schedule(slides[i].dur); else { clearTimeout(t); bar.style.transition = 'none'; }
-}
-document.getElementById('bPrev').onclick = () => go(i - 1);
-document.getElementById('bNext').onclick = () => go(i + 1);
-bPlay.onclick = toggle;
-document.getElementById('bFs').onclick = async () => {
-  try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (e) {}
-  try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (e) {}
-};
-addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') go(i + 1);
-  else if (e.key === 'ArrowLeft') go(i - 1);
-  else if (e.key === ' ') { e.preventDefault(); toggle(); }
-  else if (e.key === 'f' || e.key === 'F') document.getElementById('bFs').click();
-});
-// iPhone Safari has no full screen for pages: hide the button there
-if (!document.documentElement.requestFullscreen) document.getElementById('bFs').classList.add('nofs');
-// swipe left or right on a phone to step through
-let sx = null, sy = null;
-addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
-addEventListener('touchend', e => {
-  if (sx === null) return;
-  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
-  sx = null;
-}, {passive:true});
-if (matchMedia('(pointer:coarse)').matches) document.getElementById('hint').textContent = 'Swipe to step through. Tap Pause to stop the loop.';
-let idleT; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); };
-addEventListener('mousemove', wake); addEventListener('touchstart', wake, {passive:true}); wake();
-setTimeout(() => document.getElementById('hint').remove(), 9000);
-
-go(0);
-}
-</script>
-</body>
-</html>
+shop();
+if(API)fetch(API).then(r=>r.json()).then(l=>{if(Array.isArray(l)&&l.length){P=l;shop()}}).catch(()=>{});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.08});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+const PAGES={home:'Sticks + Stones Miami',available:'The Collection',stone:'Know Your Stone',about:'Our Story',designers:'Beyond the Collection',list:'The Private List'};
+function page(h){view=PAGES[h]?h:'home';document.body.dataset.view=view;document.title=view==='home'?PAGES.home:PAGES[view]+' | Sticks + Stones Miami';
+ document.querySelectorAll('[data-v]').forEach(x=>x.hidden=!x.dataset.v.split(' ').includes(view));
+ document.querySelectorAll('nav a[href^="#"]').forEach(x=>x.getAttribute('href')==='#'+view?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+ if($('menu').open)$('menu').close();scrollTo({top:0,behavior:'instant'});hs();const m=$('top');m.classList.remove('turn');void m.offsetWidth;m.classList.add('turn')}
+function go(h){try{history.pushState(null,'','#'+h)}catch(_){}page(h)}
+try{history.scrollRestoration='manual'}catch(_){}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();if(a.hash==='#see')return inRoom();go(a.getAttribute('href').slice(1))}});
+addEventListener('popstate',()=>page(location.hash.slice(1)));
+$('mo').onclick=()=>$('menu').showModal();$('mx').onclick=()=>$('menu').close();
+if(PHONE){const x=$('txt');x.hidden=false;x.href='sms:+1'+PHONE;x.querySelector('b').textContent=PHONE.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')}
+page(location.hash.slice(1));addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}));
+</script></body></html>
